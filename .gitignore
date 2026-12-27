@@ -1,0 +1,46 @@
+# Unity
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Bb]uild/
+/[Bb]uilds/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+/Assets/AssetStoreTools*
+/Assets/StreamingAssets/aa.meta
+/Assets/StreamingAssets/aa/
+*.unitypackage
+sysinfo.txt
+
+# Local editor and diagnostic files
+/.vs/
+/.vscode/
+/.idea/
+/.codex-debug*/
+/.codex/
+/.plastic/
+/*.csproj
+/*.sln
+/*.slnx
+*.user
+*.suo
+*.tmp
+*.log
+*.pidb
+*.booproj
+Thumbs.db
+.DS_Store
+
+# Local credentials
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key
+*.keystore
+*.pem
+*.ulf
+*.upmconfig.toml
