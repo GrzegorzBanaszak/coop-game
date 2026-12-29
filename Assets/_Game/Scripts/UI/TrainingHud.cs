@@ -147,7 +147,7 @@ namespace Coop
                         Text(line, (count < 4 ? "START  Dołącz     " : "") + "Lewy analog  Ruch     A  Zacznij próbę     B  Wyjdź", Gold);
                     break;
                 case RoundPhase.Fighting:
-                    Text(new Rect(0, line.y, frame.Width / 2, line.height), "X  Atak     START  Pauza", Color.white);
+                    Text(new Rect(0, line.y, frame.Width / 2, line.height), "X Atak   B Unik   START Pauza", Color.white);
                     var health = session.Combat.GuardHealth;
                     Text(new Rect(frame.Width / 2, line.y, 100, line.height), $"Strażnik  {health.Current}/{health.Maximum}", Gold);
                     float width = frame.Width / 2 - 110;

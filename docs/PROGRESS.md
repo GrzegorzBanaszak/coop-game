@@ -1,5 +1,11 @@
 # Stan projektu
 
+## 2026-12-29 — M2.2 · Unik kierunkowy
+
+Najpierw powtórzono próbę zwykłego odejścia podczas zapowiedzi z trzema wirtualnymi padami, PASS 1/1. W Training.inputactions, Novice, TrainingCombat, LocalParty i TrainingHud dodano B w walce według [sterowania](CONTROLS.md). Unik trwa 0,2 s i pokonuje 1,8 pola przy wolnej drodze. Odnowienie od startu 0,8 s. Przy neutralnej gałce postać korzysta z ostatniego kierunku. W strefie nadal traci HP. Pauza i utrata pada zatrzymują unik, ponowienie czyści ruch, odnowienie i wejścia.
+
+CombatTests, pierwsze uruchomienie 26/27. Poprawiono oczekiwane HP strażnika dla dwóch osób z 12 na 18. Kompilacja PASS, Edit Mode i Play Mode 27/27, konsola 0 błędów i ostrzeżeń. Sprawdzono wyjście i pozostanie w kole, granice narożnika, skos, powtórzenie B, konflikt z X, dwa niezależne pady, pauzę, rozłączenie, wznowienie i restart. Próba fizyczna nowego B pozostaje do sprawdzenia. Plan i roadmapa obejmują M2.0–M2.2. Kolejna sesja od M2.3 w Prototype. Punktem wyjścia jest GuardAttack z promieniem 2, zapowiedzią 1 s i aktywnością 0,12 s. Wykorzystaj CombatTests do sprawdzenia zamiany miejsc podczas zapowiedzi.
+
 ## 2026-12-29 — M2.1 · Przewidywalne trafienia
 
 TrainingCombat zapamiętuje przy X kierunek i zasięg półkola 1,5 pola. Środek podąża za graczem. Przygotowanie 0,06 s, aktywność 0,10 s, powrót do gotowości po 0,45 s od początku. FighterView zachowuje kierunek zamachu. GuardAttack zachowuje sekundową zapowiedź i 1,2 s od uderzenia do gotowości, w tym 0,12 s aktywności. Jeden cel Health otrzymuje najwyżej 1 obrażenie na zamach. Zwycięstwo ma pierwszeństwo przy równoczesnym nokaucie.

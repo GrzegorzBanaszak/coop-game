@@ -29,6 +29,8 @@ Obowiązują szczegółowe [próby odbiorowe MVP 0.1](MVP.md). Po M1.2 powtórzy
 
 ## Po akceptacji M1
 
+- [x] M2.2 — [Unik kierunkowy](M2_PLAN.md).
+
 - [x] M2.1 — [Przewidywalne trafienia](M2_PLAN.md).
 
 - [x] M2.0 — [Weryfikacja M1](M2_PLAN.md).

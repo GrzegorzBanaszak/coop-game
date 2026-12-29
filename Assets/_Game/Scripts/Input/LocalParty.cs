@@ -64,7 +64,7 @@ namespace Coop
             if (session.Paused)
             {
                 foreach (var player in players)
-                    player.ConsumeAttack();
+                    player.ClearRequests();
             }
         }
 

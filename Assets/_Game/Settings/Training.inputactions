@@ -20,6 +20,13 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "Dodge",
+                    "type": "Button",
+                    "id": "d438ae3f-7cdd-48a7-b455-a1870ce7d46f",
+                    "expectedControlType": "Button",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Pause",
                     "type": "Button",
                     "id": "d438ae3f-7cdd-48a7-b455-000000000004",
@@ -55,6 +62,13 @@
                     "path": "<Gamepad>/buttonWest",
                     "groups": "Gamepad",
                     "action": "Attack"
+                },
+                {
+                    "name": "",
+                    "id": "d438ae3f-7cdd-48a7-b455-b568f4fc29a1",
+                    "path": "<Gamepad>/buttonEast",
+                    "groups": "Gamepad",
+                    "action": "Dodge"
                 },
                 {
                     "name": "",

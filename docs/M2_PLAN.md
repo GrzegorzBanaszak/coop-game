@@ -25,9 +25,9 @@
 
 ## M2.2 — unik i odzyskanie kontroli
 
-- [ ] Najpierw sprawdź, czy zwykłe zejście z obszaru ataku daje czas na reakcję. Jako proponowane rozszerzenie przetestuj krótki unik kierunkowy, jeśli jest zgodny z ustaleniami projektu. Nie przypisuj zajętego przycisku.
-- [ ] Dla osobnej akcji ustal kierunek przy neutralnej gałce, czas ruchu, odnowienie i relację z atakiem. Pierwszą próbę wykonaj bez nietykalności, aby ocenić faktyczne opuszczenie obszaru.
-- [ ] Zachowaj kolizje, niezależne wejście i pauzę. Przy restarcie usuń stan trwającego uniku i zaległe wejścia.
+- [x] Najpierw sprawdź, czy zwykłe zejście z obszaru ataku daje czas na reakcję. Jako proponowane rozszerzenie przetestuj krótki unik kierunkowy, jeśli jest zgodny z ustaleniami projektu. Nie przypisuj zajętego przycisku.
+- [x] Dla osobnej akcji ustal kierunek przy neutralnej gałce, czas ruchu, odnowienie i relację z atakiem. Pierwszą próbę wykonaj bez nietykalności, aby ocenić faktyczne opuszczenie obszaru.
+- [x] Zachowaj kolizje, niezależne wejście i pauzę. Przy restarcie usuń stan trwającego uniku i zaległe wejścia.
 
 **Odbiór** — wyjście ze strefy przed ciosem chroni przed obrażeniami. Pozostanie w strefie w fazie aktywnej skutkuje trafieniem. Sprawdź ścianę, narożnik, ruch po skosie, szybkie powtórzenia i odłączenie kontrolera. Pozostali gracze zachowują kontrolę zgodnie z zasadami pauzy z M1.
 

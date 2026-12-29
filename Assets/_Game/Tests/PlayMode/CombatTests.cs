@@ -146,6 +146,144 @@ namespace Coop.Tests
         }
 
         [UnityTest]
+        public IEnumerator DodgeLeavesTheCircleButDoesNotPreventDamageInsideIt()
+        {
+            var first = Join();
+            yield return null;
+            var second = Join();
+            yield return null;
+            var session = party.GetComponent<GameSession>();
+            session.enabled = false;
+            session.Ready();
+            var combat = session.Combat;
+            var a = party.Players[0];
+            var b = party.Players[1];
+            a.GetComponent<Rigidbody2D>().position = Vector2.down;
+            b.GetComponent<Rigidbody2D>().position = Vector2.up;
+            yield return new WaitForFixedUpdate();
+            combat.Guard.position = Vector3.zero;
+            combat.Tick(0.02f);
+            Assert.IsTrue(combat.Warning);
+            combat.Tick(0.65f);
+            PressAndRelease(first.buttonEast);
+            PressAndRelease(first.buttonWest);
+            yield return null;
+            combat.Tick(0.02f);
+            Assert.IsTrue(a.Dodging);
+            Assert.IsFalse(b.Dodging);
+            Assert.AreEqual(18, combat.GuardHealth.Current);
+            yield return new WaitForSeconds(0.23f);
+            Assert.That(a.transform.position.y, Is.EqualTo(-2.8f).Within(0.04f));
+            Assert.IsFalse(a.Dodging);
+            combat.Tick(0.25f);
+            PressAndRelease(second.buttonEast);
+            PressAndRelease(first.buttonEast);
+            yield return null;
+            combat.Tick(0.02f);
+            Assert.IsTrue(b.Dodging);
+            Assert.IsFalse(a.Dodging);
+            combat.Tick(0.07f);
+            Assert.AreEqual(5, a.GetComponent<Health>().Current);
+            Assert.AreEqual(4, b.GetComponent<Health>().Current);
+            Assert.AreEqual(18, combat.GuardHealth.Current);
+        }
+
+        [UnityTest]
+        public IEnumerator DodgeFreezesOnPauseAndDeviceLossAndClearsOnRetry()
+        {
+            var first = Join();
+            yield return null;
+            var second = Join();
+            yield return null;
+            var session = party.GetComponent<GameSession>();
+            session.Ready();
+            var player = party.Players[0];
+            var body = player.GetComponent<Rigidbody2D>();
+            Set(first.leftStick, Vector2.one);
+            yield return null;
+            PressAndRelease(first.buttonEast);
+            yield return null;
+            yield return new WaitForFixedUpdate();
+            Assert.IsTrue(player.Dodging);
+            Assert.That(body.linearVelocity.magnitude, Is.EqualTo(9f).Within(0.01f));
+            Assert.That(body.linearVelocity.x, Is.EqualTo(body.linearVelocity.y).Within(0.01f));
+            session.TogglePause();
+            var frozen = body.position;
+            yield return new WaitForSecondsRealtime(0.25f);
+            Assert.AreEqual(frozen, body.position);
+            Assert.IsTrue(player.Dodging);
+            session.TogglePause();
+            InputSystem.RemoveDevice(first);
+            Assert.AreEqual(0, party.MissingIndex);
+            yield return new WaitForSecondsRealtime(0.24f);
+            Assert.AreEqual(frozen, body.position);
+            Assert.IsTrue(player.Dodging);
+            InputSystem.AddDevice(first);
+            yield return null;
+            Assert.IsFalse(session.Paused);
+            Set(second.leftStick, Vector2.right);
+            yield return null;
+            yield return new WaitForFixedUpdate();
+            Assert.Greater(body.position.x, frozen.x);
+            Assert.Greater(party.Players[1].GetComponent<Rigidbody2D>().linearVelocity.x, 0);
+            PressAndRelease(first.buttonWest);
+            PressAndRelease(first.buttonEast);
+            session.Combat.GuardHealth.TakeDamage(18);
+            yield return null;
+            yield return new WaitForFixedUpdate();
+            Assert.AreEqual(RoundPhase.Victory, session.Phase);
+            session.Ready();
+            Assert.IsFalse(player.Dodging);
+            Assert.IsFalse(player.ConsumeAttack());
+            yield return new WaitForFixedUpdate();
+            Assert.IsFalse(player.Dodging);
+            PressAndRelease(first.buttonEast);
+            yield return null;
+            yield return new WaitForFixedUpdate();
+            Assert.IsTrue(player.Dodging);
+        }
+
+        [UnityTest]
+        public IEnumerator SwordBlocksDodgeThenDodgeStopsAtCornerAndReturnsControl()
+        {
+            var pad = Join();
+            yield return null;
+            var session = party.GetComponent<GameSession>();
+            session.Ready();
+            var player = party.Players[0];
+            var body = player.GetComponent<Rigidbody2D>();
+            var feet = player.GetComponent<CircleCollider2D>();
+            Vector2 corner = new Vector2(12f, 6f) - Vector2.one * feet.radius - feet.offset;
+            body.position = corner - Vector2.one * 0.4f;
+            PressAndRelease(pad.buttonWest);
+            yield return null;
+            yield return new WaitForFixedUpdate();
+            PressAndRelease(pad.buttonEast);
+            yield return null;
+            yield return new WaitForFixedUpdate();
+            Assert.IsFalse(player.Dodging);
+            yield return new WaitForSeconds(0.2f);
+            Set(pad.leftStick, Vector2.one);
+            yield return null;
+            PressAndRelease(pad.buttonEast);
+            yield return null;
+            yield return new WaitForFixedUpdate();
+            Assert.IsTrue(player.Dodging);
+            Set(pad.leftStick, Vector2.left);
+            yield return null;
+            yield return new WaitForSeconds(0.1f);
+            Assert.That(Vector2.Distance(corner, body.position), Is.LessThan(0.07f));
+            yield return new WaitForSeconds(0.15f);
+            Assert.IsFalse(player.Dodging);
+            Assert.Less(body.linearVelocity.x, 0);
+            yield return new WaitForSeconds(0.6f);
+            PressAndRelease(pad.buttonEast);
+            yield return null;
+            yield return new WaitForFixedUpdate();
+            Assert.IsTrue(player.Dodging);
+        }
+
+        [UnityTest]
         public IEnumerator SwordLocksDirectionAndHitsOncePerActiveWindow()
         {
             var pad = Join();

@@ -7,11 +7,14 @@ W scenie Prototype każdy z 1–4 graczy ma własny PlayerInput. Mapy Lobby i Ga
 | Join | Start | Wolny pad w lobby lub przejęcie brakującego miejsca. |
 | Move | Lewy analog | Ruch względem ekranu z martwą strefą. |
 | Attack | X | Cios przed siebie w ostatnim kierunku ruchu. Podczas zapowiedzi można wyjść poza okrąg. |
+| Dodge | B | W walce lewy analog wskazuje kierunek. Przy neutralnej gałce obowiązuje ostatni kierunek, po starcie w dół. |
 | Pause | Start | Przypisany pad w lobby lub w walce. Kolejne naciśnięcie wznawia grę. |
 | Ready | A | Dowolny gracz rozpoczyna rundę lub powtarza próbę po wyniku. |
 | Leave | B | W lobby, pauzie lub po wyniku zwalnia wszystkie miejsca. |
 
-Pojedyncze naciśnięcie Start przy dołączeniu nie może równocześnie wywołać pauzy. Celowanie, unik, interakcję i umiejętności dodamy wraz z odpowiednimi mechanikami.
+Pojedyncze naciśnięcie Start przy dołączeniu nie może równocześnie wywołać pauzy. Celowanie, interakcję i umiejętności dodamy wraz z odpowiednimi mechanikami.
+
+Unik trwa 0,2 s przy 9 polach/s. Kolejny jest dostępny po 0,8 s od startu. Ściany ograniczają ruch, obrażenia obowiązują przez cały czas. Jednoczesne B i X wybiera unik, jeśli jest gotowy. Podczas przygotowania i aktywnego ciosu B przepada. W końcowej przerwie po ciosie można wykonać unik. X podczas uniku przepada. Pauza i utrata pada zatrzymują ruch i zegary. Ponowienie czyści stan i oczekujące akcje.
 
 ## Próba z fizycznymi kontrolerami
 
