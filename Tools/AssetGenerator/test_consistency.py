@@ -33,6 +33,34 @@ class ConsistencyTests(unittest.IsolatedAsyncioTestCase):
         self.enterContext(patch.object(character, "CHARACTERS", self.root / "Characters"))
         self.enterContext(patch.object(ai, "RUNS", self.root / "Generated"))
 
+    def test_benchmark(self):
+        from benchmark import jobs
+        args = self.args
+        args.profile = args.model = args.preset = args.run = None
+        plans = list(jobs(args))
+        self.assertEqual(len(plans), 9)
+        for offset in range(0, 9, 3):
+            group = plans[offset:offset+3]
+            for key in ("positivePrompt", "negativePrompt", "referenceHash", "seed"):
+                self.assertEqual(len({p.meta[key] for p in group}), 1)
+            self.assertEqual([p.meta["steps"] for p in group], [30, 10, 35])
+            self.assertEqual([p.meta["cfg"] for p in group], [4.5, 1, 4.5])
+            self.assertEqual(len({p.meta["modelName"] for p in group}), 3)
+            for job in group:
+                self.assertEqual(job.graph["91"]["inputs"],
+                                 dict(width=1024, height=1536, batch_size=1))
+                self.assertNotIn("score_", job.meta["positivePrompt"])
+
+    def test_profile_overrides(self):
+        self.args.profile = "draft"
+        self.args.params = self.root / "params.json"
+        ai.save(self.args.params, {"steps": 12, "model": "other.safetensors"})
+        self.args.model = "manual.safetensors"
+        job = consistency.plan(self.args)
+        self.assertEqual(job.meta["modelName"], self.args.model)
+        self.assertEqual(job.meta["steps"], 12)
+        self.assertEqual(job.meta["sampler"], "euler")
+
     def test_scenes(self):
         first = consistency.plan(self.args)
         self.args.scene = "tavern"

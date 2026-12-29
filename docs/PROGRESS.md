@@ -1,5 +1,11 @@
 # Stan projektu
 
+## 2026-12-29 — M0.AI.4 · Profile Anima
+
+Rozszerzono Tools/AssetGenerator, dodano AI/ComfyUI/profiles.json i osobny eksperyment AI/Benchmarks/Anima/20261229-153119. Zaktualizowano COMFYUI i ROADMAP. [Raport](MODEL_BENCHMARK.md) opisuje 9 wyników i przerwaną próbę bez PNG, brak części pomiarów portretów oraz ograniczenia testów Face Detailer i inpaintingu.
+
+29 testów offline zaliczonych, walidacja 9 grafów i 3 grafów mimiki, katalog bez uszkodzonych wpisów. Modele już lokalne, SHA-256 zgodne. Bez zmiany domyślnych wag, importu, modyfikacji scen i mechanik. Unity MCP nie wykrył instancji projektu. Bez nowej kompilacji i Play Mode. Następne M1.2.
+
 ## 2026-12-29 — M0.AI.3 · Organizacja grafik
 
 AssetGenerator zapisuje wersjonowane pary grafika + JSON, obsługuje indeksy, statusy, migrację i cofanie. Zmieniono CLI, odczyt prób i plansz, testy, reguły Git/LFS, AGENTS, ROADMAP, COMFYUI, CHARACTER_CONSISTENCY i README. Dodano [opis organizacji](ASSET_ORGANIZATION.md). Zatwierdzony master Eleny objęto LFS bez zmiany zawartości.

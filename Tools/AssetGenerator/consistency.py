@@ -61,8 +61,8 @@ def plan(args):
     if expression:
         for field in ("width", "height", "referenceGuidance", "referenceMegapixels"):
             params.pop(field)
-    overrides = read(args.params) if args.params else {}
-    if overrides.keys() - {"width", "height", "referenceGuidance", "referenceMegapixels",
+    overrides = profile_params(args)
+    if overrides.keys() - {"model", "width", "height", "referenceGuidance", "referenceMegapixels",
                             "seed", "steps", "cfg", "denoise", "strength", "sampler", "scheduler"}:
         raise ValueError("Unsupported override")
     params.update(overrides)
@@ -74,7 +74,7 @@ def plan(args):
         raise ValueError("Masks and alpha require expression mode")
     params.update(reference=upload_name(master), positive=positive, negative=negative)
     graph = prepare(kind, params)
-    sample = single(graph, "KSampler")
+    sample = graph["6"]["inputs"]
     adapter = {} if expression else single(graph, "AnimaRefAdapter")
     width, height = image.size if expression else (params["width"], params["height"])
     if width % 16 or height % 16:
@@ -93,7 +93,18 @@ def plan(args):
                 task=args.command, label=label, emotion=args.expression, pose=pose, outfit=outfit,
                 region="custom" if args.mask else args.region,
                 assetType="outfit" if args.outfit and args.command in ("portrait", "generate") else args.command)
+    meta["profile"] = getattr(args, "profile", None)
     return Plan(graph, meta, master, mask)
+
+
+def profile_params(args):
+    profile = getattr(args, "profile", None)
+    values = read(COMFY / "profiles.json")[profile] if profile else {}
+    if args.params:
+        values.update(read(args.params))
+    if getattr(args, "model", None):
+        values["model"] = args.model
+    return values
 
 
 def replay(folder):

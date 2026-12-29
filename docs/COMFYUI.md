@@ -1,5 +1,30 @@
 # Lokalne ilustracje ComfyUI
 
+## M0.AI.4 — profile i pomiary
+
+Użyj Pythona Portable i zmiennych z sekcji uruchomienia. CLI zastępuje odpowiedniki npm. Po sprawdzeniu statusu, models, queue i validate wybierz jedno polecenie. Każdy portret kosztuje jedną generację, pełny benchmark dziewięć.
+
+```powershell
+& $py -B $ai models
+& $py -B $ai portrait --character elena --profile draft
+& $py -B $ai portrait --character elena --profile production
+& $py -B $ai portrait --character elena --profile reference
+& $py -B $ai benchmark --character elena --dry-run
+& $py -B $ai benchmark --character elena
+```
+
+[Profile](../AI/ComfyUI/profiles.json) nadpisują ustawienia grafu i postaci. Następnie stosowane są pola z `--params params.json`, np. `{"steps":12,"cfg":1,"sampler":"euler","scheduler":"simple"}`. Ostatni wybór wag to `--model anima-turbo-v1.2b.safetensors`. Działa również dla scene, view, expression i generate. Bez profilu portret nadal korzysta z Base, ogólne generate z presetu konfiguracji. Replay używa zapisanego grafu. Profile sterują także dodatkowymi samplerami z bezpośrednimi polami w grafie API. Wejścia sterowane połączeniem wymagają jawnego mapowania. Oryginały edytora pozostają bez zmian.
+
+Do pomiarów zamiast zwykłego serwera użyj poniższego launchera z katalogu projektu. Wymaga CUDA i API ComfyUI 0.50.0. Zmiany funkcji dotyczą tylko tego procesu. Zakończ Ctrl+C przy pustej kolejce.
+
+```powershell
+$server = (Resolve-Path Tools/AssetGenerator/measured_server.py).Path
+Push-Location $env:COMFY_HOME
+try { & $py -B -s $server } finally { Pop-Location }
+```
+
+Wyniki są osobnym eksperymentem w `AI/Benchmarks/Anima/<data-godzina>` poza katalogiem zatwierdzeń. Przed wysłaniem CLI sprawdza wszystkie dziewięć grafów, wymagane są trzy modele i V2. Limit 0 waliduje, 1 wykonuje tylko jedną kolejną próbę. Domyślnie limit benchmarku wynosi 9. Po sprawdzeniu historii i kolejki można użyć `--resume YYYYMMDD-HHMMSS` dla kompletnego prefiksu prób. Niezgodny graf, zmieniony PNG, błąd lub istniejący katalog niedokończonego zadania blokują ponowne wysłanie. Zwykły serwer daje czas całkowity bez szczegółowych metryk CUDA. [Raport, plansza i ograniczenia pomiarów](MODEL_BENCHMARK.md).
+
 Od M0.AI.2 polecenia z postacią wymagają wzorca i używają osobnych grafów. Zobacz [spójność postaci](CHARACTER_CONSISTENCY.md) i [CLI](../Tools/AssetGenerator/README.md).
 
 ## Uruchomienie

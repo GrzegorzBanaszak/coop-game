@@ -1,0 +1,5 @@
+{
+  "draft": {"model":"anima-turbo-v1.2b.safetensors", "steps":10, "cfg":1.0, "sampler":"euler", "scheduler":"simple"},
+  "production": {"model":"anima-aesthetic-v1.0.safetensors", "steps":35, "cfg":4.5, "sampler":"er_sde", "scheduler":"simple"},
+  "reference": {"model":"anima-base-v1.0.safetensors", "steps":30, "cfg":4.5, "sampler":"er_sde", "scheduler":"simple"}
+}

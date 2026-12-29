@@ -15,7 +15,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from workflow import COMFY, ROOT, RUNS, options, prepare, read, validate
 from character import character, digest, register
-from consistency import plan, replay, submit
+from consistency import plan, replay, submit, profile_params
 from assets import Catalog, STATES, run_file, run_folder, token
 from organize import organize, publish, rollback
 
@@ -75,7 +75,8 @@ class Client:
 
     async def run(self, graph, version, seconds, job=None, routing=None):
         run = uuid.uuid4().hex
-        folder = RUNS / "Pending" / run
+        bench = getattr(self, "benchmark_dir", None)
+        folder = bench or RUNS / "Pending" / run
         folder.mkdir(parents=True)
         save(folder / "graph.json", graph)
         if job:
@@ -96,8 +97,13 @@ class Client:
                         break
                     if not self.quiet:
                         print(pid, await self.queue(), file=sys.stderr)
-                    await asyncio.sleep(2)
+                    await asyncio.sleep(0.2 if bench else 2)
                 record = history[pid]
+                if bench:
+                    events = dict(record["status"]["messages"])
+                    if "execution_success" in events:
+                        meta["serverSeconds"] = (events["execution_success"]["timestamp"]
+                                                 - events["execution_start"]["timestamp"]) / 1000
                 if not record["status"]["completed"]:
                     raise ValueError(str(record["status"])[:900])
                 image, = [i for out in record["outputs"].values()
@@ -110,6 +116,8 @@ class Client:
                 with (folder / "image.png").open("xb") as file:
                     file.write(data)
                 save(folder / "result.json", meta)
+                if bench:
+                    return meta
                 files = [folder / "image.png"]
                 if job and job.mask:
                     files.append(folder / "mask.png")
@@ -122,6 +130,10 @@ class Client:
 
 
 def execute(args):
+    if getattr(args, "resume", None) and args.command != "benchmark":
+        raise ValueError("--resume requires benchmark")
+    if getattr(args, "limit", None) == 9 and args.command != "benchmark":
+        raise ValueError("Only benchmark supports nine images")
     if args.command.startswith("assets:"):
         cat = Catalog(RUNS.parent)
         action = args.command.split(":")[1]
@@ -203,9 +215,12 @@ async def remote(args):
         if seconds < 1:
             raise ValueError("Timeout must be positive")
         dry = args.dry_run or args.command == "validate" or args.limit == 0
+        if args.command == "benchmark":
+            from benchmark import benchmark
+            return await benchmark(api, args, info, version, seconds, dry)
         routing = {}
         if args.run:
-            if args.command not in ("validate", "generate") or args.character or args.params or args.preset:
+            if args.command not in ("validate", "generate") or args.character or args.params or args.preset or args.profile or args.model:
                 raise ValueError("Use --run alone with validate or generate")
             folder = run_folder(RUNS, args.run)
             if (folder / "plan.json").exists():
@@ -220,7 +235,7 @@ async def remote(args):
                 raise ValueError("Character jobs require --character and use dedicated presets")
             return await submit(api, plan(args), info, version, seconds, dry)
         else:
-            graph = prepare(args.preset or cfg["preset"], read(args.params) if args.params else {})
+            graph = prepare(args.preset or cfg["preset"], profile_params(args))
         if any(node["class_type"] in ("AnimaRefAdapter", "SetLatentNoiseMask") for node in graph.values()):
             raise ValueError("Reference workflows require --character or a complete replay plan")
         validate(graph, info)
@@ -234,7 +249,7 @@ async def remote(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=("status models workflows queue validate portrait generate promote "
-                                           "register character expression scene view sheet compare report "
+                                           "register character expression scene view sheet compare report benchmark "
                                            "assets:list assets:organize assets:validate assets:reindex assets:missing "
                                            "assets:approve assets:status assets:rollback").split())
     parser.add_argument("--asset")
@@ -245,6 +260,9 @@ if __name__ == "__main__":
     parser.add_argument("--variant", default="default")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--preset")
+    parser.add_argument("--profile", type=str.lower, choices=["draft", "production", "reference"])
+    parser.add_argument("--model")
+    parser.add_argument("--resume", help="Benchmark timestamp with completed rows only")
     parser.add_argument("--character")
     parser.add_argument("--expression", "--emotion", default="neutral")
     parser.add_argument("--scene")
@@ -258,7 +276,7 @@ if __name__ == "__main__":
     parser.add_argument("--version")
     parser.add_argument("--origin")
     parser.add_argument("--dry-run", action="store_true")
-    parser.add_argument("--limit", type=int, choices=[0, 1], default=1)
+    parser.add_argument("--limit", type=int, choices=[0, 1, 9])
     parser.add_argument("--timeout", type=int)
     parser.add_argument("--runs", nargs="+")
     parser.add_argument("--params", type=Path)

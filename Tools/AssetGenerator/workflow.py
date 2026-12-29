@@ -38,6 +38,14 @@ def prepare(preset, overrides):
             target["inputs"][field] = values.pop(key)
     if values:
         raise ValueError(f"Unmapped parameters: {list(values)}")
+    for node in graph.values():
+        if node["class_type"] in ("KSampler", "KSamplerAdvanced", "FaceDetailer", "DetailerForEachPipe"):
+            for key in ("steps", "cfg", "sampler", "scheduler"):
+                field = "sampler_name" if key == "sampler" else key
+                if key in overrides and field in node["inputs"]:
+                    if isinstance(node["inputs"][field], list):
+                        raise ValueError(f"Map linked sampler input: {field}")
+                    node["inputs"][field] = overrides[key]
     return graph
 
 

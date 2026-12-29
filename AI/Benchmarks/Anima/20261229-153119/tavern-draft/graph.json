@@ -1,0 +1,129 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "anima-turbo-v1.2b.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "6": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "101",
+        0
+      ],
+      "positive": [
+        "87",
+        0
+      ],
+      "negative": [
+        "89",
+        0
+      ],
+      "latent_image": [
+        "91",
+        0
+      ],
+      "seed": 4101,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1
+    }
+  },
+  "13": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "65",
+        0
+      ],
+      "filename_prefix": "Benchmarks/Anima/tavern_draft"
+    }
+  },
+  "15": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_06b_base.safetensors",
+      "type": "stable_diffusion",
+      "device": "default"
+    }
+  },
+  "23": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    }
+  },
+  "65": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "6",
+        0
+      ],
+      "vae": [
+        "23",
+        0
+      ]
+    }
+  },
+  "87": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "15",
+        0
+      ],
+      "text": "masterpiece, best quality, safe, solo, visual novel illustration, anime style, clean lineart, cel shading, visual novel character art, anime style, adult woman, fantasy guild receptionist, chestnut brown hair, long wavy hair, parted bangs, emerald green eyes, soft oval face, gentle facial features, thin brown eyebrows, white blouse, brown leather corset, dark green cape, golden diamond-shaped guild brooch, sitting at a wooden table, holding a ceramic cup, medieval tavern, warm candlelight, evening, medium shot, gentle smile"
+    }
+  },
+  "89": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "15",
+        0
+      ],
+      "text": "worst quality, low quality, lowres, blurry, jpeg artifacts, bad anatomy, bad hands, extra fingers, deformed face, multiple characters, watermark, artist name, text, logo, photorealistic, 3d render, cropped head"
+    }
+  },
+  "91": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 1024,
+      "height": 1536,
+      "batch_size": 1
+    }
+  },
+  "100": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "coop_8721abd00cfc58f3b48e60efe2f59ac61387e92ba97911f8b3c86113d8182ef7.png"
+    }
+  },
+  "101": {
+    "class_type": "AnimaRefAdapter",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "vae": [
+        "23",
+        0
+      ],
+      "image": [
+        "100",
+        0
+      ],
+      "lora_name": "anima_ref_adapter_v2_r64.safetensors",
+      "ref_guidance": 4.5,
+      "ref_megapixels": 1.0,
+      "correction": "apg",
+      "strength": 1
+    }
+  }
+}
