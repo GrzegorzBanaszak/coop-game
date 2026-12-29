@@ -26,9 +26,12 @@ namespace Coop
         public Vector2 Origin { get; private set; }
         public Vector2 Direction { get; private set; }
         public float Radius => radius;
-        public bool Warning => warningRemaining > 0;
-        public bool Active => activeRemaining > 0;
-        public bool Recovering => !Active && recoveryRemaining > 0;
+        public float WarningDuration => warningDuration;
+        public float ActiveDuration => activeDuration;
+        public float RecoveryAfterActive => Mathf.Max(0, recoveryDuration - activeDuration);
+        public bool Warning => warningRemaining > .00001f;
+        public bool Active => activeRemaining > .00001f;
+        public bool Recovering => !Active && recoveryRemaining > .00001f;
         public float WarningProgress => Warning ? Mathf.Clamp01(1f - warningRemaining / warningDuration) : 0f;
 
         public void ConfigureTiming(float warning, float recoveryAfterActive)

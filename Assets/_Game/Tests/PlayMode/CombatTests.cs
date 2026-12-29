@@ -164,7 +164,7 @@ namespace Coop.Tests
             combat.Guard.position = Vector3.zero;
             combat.Tick(0.02f);
             Assert.IsTrue(combat.Warning);
-            combat.Tick(0.65f);
+            combat.Tick(combat.Telegraph.WarningDuration - .35f);
             PressAndRelease(first.buttonSouth);
             PressAndRelease(first.rightTrigger);
             yield return null;
@@ -345,7 +345,7 @@ namespace Coop.Tests
             combat.Guard.position = first.transform.position + Vector3.down;
             second.transform.position = combat.Guard.position + Vector3.right * 2.001f;
             combat.Tick(0.02f);
-            combat.Tick(0.98f);
+            combat.Tick(combat.Telegraph.WarningDuration - .02f);
             Assert.AreEqual(5, first.Current);
             combat.Tick(0.03f);
             Assert.AreEqual(4, first.Current);
@@ -393,7 +393,7 @@ namespace Coop.Tests
             PressAndRelease(pad.rightTrigger);
             yield return null;
             combat.Guard.position = player.transform.position + Vector3.down;
-            Assert.AreEqual(RoundPhase.Fighting, combat.Tick(0.84f));
+            Assert.AreEqual(RoundPhase.Fighting, combat.Tick(combat.Telegraph.WarningDuration - .16f));
             Assert.AreEqual(1, combat.GuardHealth.Current);
             Assert.AreEqual(RoundPhase.Victory, combat.Tick(0.07f));
             Assert.AreEqual(0, health.Current);

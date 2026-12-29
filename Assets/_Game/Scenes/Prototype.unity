@@ -4978,7 +4978,7 @@ MonoBehaviour:
     stoppingDistance: 1.5
     targetSwitchMargin: 0.25
     radius: 2
-    warningDuration: 1
+    warningDuration: 0.7
     recoveryDuration: 1.2
     damage: 1
     activeDuration: 0.12

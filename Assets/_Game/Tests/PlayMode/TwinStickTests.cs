@@ -232,7 +232,7 @@ namespace Coop.Tests
             combat.Guard.position = player.transform.position + Vector3.right;
             combat.Tick(0.02f);
             Assert.IsTrue(combat.Warning);
-            combat.Tick(0.95f);
+            combat.Tick(combat.Telegraph.WarningDuration - .05f);
             Set(pad.rightStick, Vector2.right);
             InputSystem.QueueDeltaStateEvent(pad.leftTrigger, 1f);
             yield return null;

@@ -1,6 +1,8 @@
 # Stan projektu
 
-# Stan projektu
+## 2026-12-29 — M2.5
+
+GuardAttack, Prototype, BalanceTrials, CombatTests i TwinStickTests. Wybrano 0,70 s zapowiedzi, 0,12 s kontaktu i 1,08 s przerwy po porównaniu 128 scenariuszy. Regresja 58/58. [Raport](M2_RESULTS.md). Kolejna próba M2.6.
 
 ## 2026-12-29 — M2.B
 
