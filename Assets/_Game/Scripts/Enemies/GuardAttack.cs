@@ -71,7 +71,9 @@ namespace Coop
                 {
                     if (target.Current > 0 && Vector2.Distance(origin, target.transform.position) <= radius &&
                         struck.Add(target))
-                        target.TakeDamage(damage);
+                        target.TakeDamage(target.TryGetComponent(out Novice player)
+                            ? player.DamageAfterGuard(damage, origin - (Vector2)target.transform.position)
+                            : damage);
                 }
             }
         }

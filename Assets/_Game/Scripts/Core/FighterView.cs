@@ -51,7 +51,7 @@ namespace Coop
                 return;
 
             sword.enabled = health.Current > 0;
-            Vector2 aim = swing > 0 ? swingDirection : new Vector2(0.65f, 0.75f);
+            Vector2 aim = swing > 0 ? swingDirection : novice.Facing;
             sword.transform.localPosition = Vector2.up * 0.45f + aim * (swing > 0 ? 0.9f : 0.54f);
             sword.transform.up = aim;
             sword.color = swing > 0 ? Color.yellow : Color.white;

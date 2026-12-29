@@ -70,6 +70,8 @@ namespace Coop
 
         private void HandleMenu()
         {
+            bool pause = false;
+            bool ready = false;
             foreach (var player in players)
             {
                 var actions = player.Input.currentActionMap;
@@ -78,19 +80,18 @@ namespace Coop
                     session.Leave();
                     return;
                 }
-
-                if (actions["Pause"].WasPerformedThisFrame())
-                {
-                    session.TogglePause();
-                    return;
-                }
-
-                if (actions["Ready"].WasPerformedThisFrame())
-                {
-                    session.Ready();
-                    return;
-                }
+                pause |= actions["Pause"].WasPerformedThisFrame();
+                ready |= actions["Ready"].WasPerformedThisFrame();
             }
+
+            if (pause)
+            {
+                session.TogglePause();
+                foreach (var player in players)
+                    player.ClearRequests();
+            }
+            else if (ready && session.Phase != RoundPhase.Fighting)
+                session.Ready();
         }
 
         public void ResetPositions()

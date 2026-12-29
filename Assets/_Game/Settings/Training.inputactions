@@ -13,7 +13,7 @@
                     "initialStateCheck": true
                 },
                 {
-                    "name": "Attack",
+                    "name": "PrimaryAttack",
                     "type": "Button",
                     "id": "d438ae3f-7cdd-48a7-b455-000000000003",
                     "expectedControlType": "Button",
@@ -46,6 +46,55 @@
                     "id": "d438ae3f-7cdd-48a7-b455-000000000006",
                     "expectedControlType": "Button",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "Aim",
+                    "type": "Value",
+                    "id": "21fa6fd3-5efe-4fab-9582-c6df7212a1dd",
+                    "expectedControlType": "Vector2",
+                    "initialStateCheck": true
+                },
+                {
+                    "name": "Guard",
+                    "type": "Button",
+                    "id": "2b9212ea-1030-45ab-965a-8422dd9a3fc3",
+                    "expectedControlType": "Button",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "SkillSlot1",
+                    "type": "Button",
+                    "id": "66a1968d-c0a1-4c8d-b344-17e85c41aee8",
+                    "expectedControlType": "Button",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "SkillSlot2",
+                    "type": "Button",
+                    "id": "2af98c17-06ab-442a-b95e-7a541c2ab73a",
+                    "expectedControlType": "Button",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "SkillSlot3",
+                    "type": "Button",
+                    "id": "c7dd811a-39ff-4620-91bf-ef433bb00c0f",
+                    "expectedControlType": "Button",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "SkillSlot4",
+                    "type": "Button",
+                    "id": "903e08a9-217b-43a0-8356-4d8f32336572",
+                    "expectedControlType": "Button",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "CancelTargeting",
+                    "type": "Button",
+                    "id": "5009ac94-6764-4294-bc8d-b139a653047a",
+                    "expectedControlType": "Button",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -59,14 +108,14 @@
                 {
                     "name": "",
                     "id": "d438ae3f-7cdd-48a7-b455-000000000008",
-                    "path": "<Gamepad>/buttonWest",
+                    "path": "<Gamepad>/rightTrigger",
                     "groups": "Gamepad",
-                    "action": "Attack"
+                    "action": "PrimaryAttack"
                 },
                 {
                     "name": "",
                     "id": "d438ae3f-7cdd-48a7-b455-b568f4fc29a1",
-                    "path": "<Gamepad>/buttonEast",
+                    "path": "<Gamepad>/buttonSouth",
                     "groups": "Gamepad",
                     "action": "Dodge"
                 },
@@ -90,6 +139,55 @@
                     "path": "<Gamepad>/buttonEast",
                     "groups": "Gamepad",
                     "action": "Leave"
+                },
+                {
+                    "name": "",
+                    "id": "ac87e60c-eb9f-4215-a810-a48f2dcdfa47",
+                    "path": "<Gamepad>/rightStick",
+                    "groups": "Gamepad",
+                    "action": "Aim"
+                },
+                {
+                    "name": "",
+                    "id": "b988912d-d699-49e2-ba50-c87ae5001916",
+                    "path": "<Gamepad>/leftTrigger",
+                    "groups": "Gamepad",
+                    "action": "Guard"
+                },
+                {
+                    "name": "",
+                    "id": "d6c06c1b-e90a-452d-81bc-35ce1f0b8cbf",
+                    "path": "<Gamepad>/buttonWest",
+                    "groups": "Gamepad",
+                    "action": "SkillSlot1"
+                },
+                {
+                    "name": "",
+                    "id": "dfa8f079-3378-4db4-933e-05d4e3fe81ac",
+                    "path": "<Gamepad>/buttonNorth",
+                    "groups": "Gamepad",
+                    "action": "SkillSlot2"
+                },
+                {
+                    "name": "",
+                    "id": "4b948085-7dcf-4e57-8f68-8b508da1182a",
+                    "path": "<Gamepad>/buttonEast",
+                    "groups": "Gamepad",
+                    "action": "SkillSlot3"
+                },
+                {
+                    "name": "",
+                    "id": "1a4a40ec-eb5b-40d4-ac65-5127e1a77c89",
+                    "path": "<Gamepad>/rightShoulder",
+                    "groups": "Gamepad",
+                    "action": "SkillSlot4"
+                },
+                {
+                    "name": "",
+                    "id": "6349c5a4-43d8-4e4b-9343-e702ab91a8ad",
+                    "path": "<Gamepad>/leftShoulder",
+                    "groups": "Gamepad",
+                    "action": "CancelTargeting"
                 }
             ]
         },

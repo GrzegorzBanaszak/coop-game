@@ -1,5 +1,9 @@
 # Stan projektu
 
+## 2026-12-29 — M2.A
+
+Training.inputactions, Novice, TrainingCombat, GuardAttack, FighterView, LocalParty i TrainingHud obsługują celowanie, osłonę i nowy układ. CombatTests, PlayerTests i TwinStickTests po migracji 35/35 PASS. [Wyniki M2](M2_RESULTS.md). Kolejny krok M2.3.
+
 ## 2026-12-29 — M2.2 · Unik kierunkowy
 
 Najpierw powtórzono próbę zwykłego odejścia podczas zapowiedzi z trzema wirtualnymi padami, PASS 1/1. W Training.inputactions, Novice, TrainingCombat, LocalParty i TrainingHud dodano B w walce według [sterowania](CONTROLS.md). Unik trwa 0,2 s i pokonuje 1,8 pola przy wolnej drodze. Odnowienie od startu 0,8 s. Przy neutralnej gałce postać korzysta z ostatniego kierunku. W strefie nadal traci HP. Pauza i utrata pada zatrzymują unik, ponowienie czyści ruch, odnowienie i wejścia.

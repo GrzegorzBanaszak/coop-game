@@ -102,12 +102,16 @@ namespace Coop.Tests
             Join();
             yield return null;
             Assert.That(party.Players.Count, Is.EqualTo(4));
+            session.Ready();
+            var attackers = new List<Novice>();
+            session.Combat.Swung += attackers.Add;
 
             for (int i = 0; i < pads.Length; i++)
             {
+                attackers.Clear();
                 Set(pads[i].leftStick, Vector2.up);
                 yield return null;
-                PressAndRelease(pads[i].buttonWest);
+                PressAndRelease(pads[i].rightTrigger);
                 yield return null;
                 yield return new WaitForFixedUpdate();
                 foreach (var player in party.Players)
@@ -115,9 +119,8 @@ namespace Coop.Tests
                     bool active = player.Index == i;
                     var velocity = player.GetComponent<Rigidbody2D>().linearVelocity;
                     Assert.That(velocity.y, Is.EqualTo(active ? 4f : 0f).Within(0.01f));
-                    Assert.That(player.ConsumeAttack(), Is.EqualTo(active));
-                    Assert.That(player.ConsumeAttack(), Is.False);
                 }
+                Assert.That(attackers, Is.EqualTo(new[] { party.Players[i] }));
                 Set(pads[i].leftStick, Vector2.zero);
                 yield return null;
             }
@@ -145,7 +148,7 @@ namespace Coop.Tests
             Assert.That(body.linearVelocity.magnitude, Is.EqualTo(4f).Within(0.01f));
             Assert.That(body.linearVelocity.x, Is.EqualTo(body.linearVelocity.y).Within(0.01f));
 
-            PressAndRelease(pad.buttonWest);
+            PressAndRelease(pad.rightTrigger);
             PressAndRelease(pad.startButton);
             yield return null;
             Assert.That(party.Players.Count, Is.EqualTo(1));
@@ -180,6 +183,7 @@ namespace Coop.Tests
             var health = player.GetComponent<Health>();
             health.TakeDamage(2);
             Set(second.leftStick, Vector2.up);
+            Set(second.rightStick, Vector2.left);
             yield return null;
             yield return new WaitForFixedUpdate();
             var body = player.GetComponent<Rigidbody2D>();
@@ -204,6 +208,7 @@ namespace Coop.Tests
             Assert.That(party.Players[1], Is.SameAs(player));
             Assert.That(player.GetComponent<PlayerInput>().devices, Is.EquivalentTo(new[] { spare }));
             Assert.That(health.Current, Is.EqualTo(3));
+            Assert.AreEqual(Vector2.left, player.Facing);
         }
 
         [UnityTest]

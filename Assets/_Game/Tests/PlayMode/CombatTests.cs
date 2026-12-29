@@ -36,7 +36,7 @@ namespace Coop.Tests
                     Assert.AreEqual(5, second.GetComponent<Health>().Current);
                     Assert.Greater(Vector2.Distance(second.transform.position, combat.Guard.position), combat.Radius);
                 }
-                PressAndRelease(pads[0].buttonWest);
+                PressAndRelease(pads[0].rightTrigger);
                 yield return null;
                 yield return new WaitForFixedUpdate();
                 Assert.AreEqual(24, combat.GuardHealth.Current);
@@ -81,7 +81,7 @@ namespace Coop.Tests
             while (hp > 0)
             {
                 foreach (var pad in pads)
-                    PressAndRelease(pad.buttonWest);
+                    PressAndRelease(pad.rightTrigger);
                 yield return null;
                 yield return new WaitForFixedUpdate();
                 yield return new WaitForSeconds(0.09f);
@@ -165,8 +165,8 @@ namespace Coop.Tests
             combat.Tick(0.02f);
             Assert.IsTrue(combat.Warning);
             combat.Tick(0.65f);
-            PressAndRelease(first.buttonEast);
-            PressAndRelease(first.buttonWest);
+            PressAndRelease(first.buttonSouth);
+            PressAndRelease(first.rightTrigger);
             yield return null;
             combat.Tick(0.02f);
             Assert.IsTrue(a.Dodging);
@@ -176,8 +176,8 @@ namespace Coop.Tests
             Assert.That(a.transform.position.y, Is.EqualTo(-2.8f).Within(0.04f));
             Assert.IsFalse(a.Dodging);
             combat.Tick(0.25f);
-            PressAndRelease(second.buttonEast);
-            PressAndRelease(first.buttonEast);
+            PressAndRelease(second.buttonSouth);
+            PressAndRelease(first.buttonSouth);
             yield return null;
             combat.Tick(0.02f);
             Assert.IsTrue(b.Dodging);
@@ -201,7 +201,7 @@ namespace Coop.Tests
             var body = player.GetComponent<Rigidbody2D>();
             Set(first.leftStick, Vector2.one);
             yield return null;
-            PressAndRelease(first.buttonEast);
+            PressAndRelease(first.buttonSouth);
             yield return null;
             yield return new WaitForFixedUpdate();
             Assert.IsTrue(player.Dodging);
@@ -226,8 +226,8 @@ namespace Coop.Tests
             yield return new WaitForFixedUpdate();
             Assert.Greater(body.position.x, frozen.x);
             Assert.Greater(party.Players[1].GetComponent<Rigidbody2D>().linearVelocity.x, 0);
-            PressAndRelease(first.buttonWest);
-            PressAndRelease(first.buttonEast);
+            PressAndRelease(first.rightTrigger);
+            PressAndRelease(first.buttonSouth);
             session.Combat.GuardHealth.TakeDamage(18);
             yield return null;
             yield return new WaitForFixedUpdate();
@@ -237,7 +237,7 @@ namespace Coop.Tests
             Assert.IsFalse(player.ConsumeAttack());
             yield return new WaitForFixedUpdate();
             Assert.IsFalse(player.Dodging);
-            PressAndRelease(first.buttonEast);
+            PressAndRelease(first.buttonSouth);
             yield return null;
             yield return new WaitForFixedUpdate();
             Assert.IsTrue(player.Dodging);
@@ -255,17 +255,17 @@ namespace Coop.Tests
             var feet = player.GetComponent<CircleCollider2D>();
             Vector2 corner = new Vector2(12f, 6f) - Vector2.one * feet.radius - feet.offset;
             body.position = corner - Vector2.one * 0.4f;
-            PressAndRelease(pad.buttonWest);
+            PressAndRelease(pad.rightTrigger);
             yield return null;
             yield return new WaitForFixedUpdate();
-            PressAndRelease(pad.buttonEast);
+            PressAndRelease(pad.buttonSouth);
             yield return null;
             yield return new WaitForFixedUpdate();
             Assert.IsFalse(player.Dodging);
             yield return new WaitForSeconds(0.2f);
             Set(pad.leftStick, Vector2.one);
             yield return null;
-            PressAndRelease(pad.buttonEast);
+            PressAndRelease(pad.buttonSouth);
             yield return null;
             yield return new WaitForFixedUpdate();
             Assert.IsTrue(player.Dodging);
@@ -277,7 +277,7 @@ namespace Coop.Tests
             Assert.IsFalse(player.Dodging);
             Assert.Less(body.linearVelocity.x, 0);
             yield return new WaitForSeconds(0.6f);
-            PressAndRelease(pad.buttonEast);
+            PressAndRelease(pad.buttonSouth);
             yield return null;
             yield return new WaitForFixedUpdate();
             Assert.IsTrue(player.Dodging);
@@ -294,7 +294,7 @@ namespace Coop.Tests
             var combat = session.Combat;
             var player = party.Players[0];
             yield return new WaitForFixedUpdate();
-            PressAndRelease(pad.buttonWest);
+            PressAndRelease(pad.rightTrigger);
             yield return null;
             Vector3 origin = player.transform.position;
             combat.Guard.position = origin + Vector3.down;
@@ -320,7 +320,7 @@ namespace Coop.Tests
             combat.Tick(0.2f);
             Assert.AreEqual(11, combat.GuardHealth.Current);
             combat.Tick(0.2f);
-            PressAndRelease(pad.buttonWest);
+            PressAndRelease(pad.rightTrigger);
             yield return null;
             combat.Guard.position = player.transform.position + Vector3.up * 1.5f;
             combat.Tick(0.02f);
@@ -374,7 +374,7 @@ namespace Coop.Tests
             var player = party.Players[0];
             int swings = 0;
             combat.Swung += _ => swings++;
-            PressAndRelease(pad.buttonWest);
+            PressAndRelease(pad.rightTrigger);
             yield return null;
             combat.Guard.position = player.transform.position + Vector3.up;
             combat.Tick(0.02f);
@@ -382,7 +382,7 @@ namespace Coop.Tests
             Assert.AreEqual(12, combat.GuardHealth.Current);
             Assert.IsTrue(combat.Warning);
 
-            PressAndRelease(pad.buttonWest);
+            PressAndRelease(pad.rightTrigger);
             yield return null;
             combat.Tick(0.1f);
             Assert.AreEqual(1, swings);
@@ -390,7 +390,7 @@ namespace Coop.Tests
             var health = player.GetComponent<Health>();
             health.TakeDamage(4);
             combat.GuardHealth.TakeDamage(11);
-            PressAndRelease(pad.buttonWest);
+            PressAndRelease(pad.rightTrigger);
             yield return null;
             combat.Guard.position = player.transform.position + Vector3.down;
             Assert.AreEqual(RoundPhase.Fighting, combat.Tick(0.84f));

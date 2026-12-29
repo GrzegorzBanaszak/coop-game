@@ -86,7 +86,7 @@ namespace Coop
                 var player = roster[i];
                 ref Swing swing = ref swings[i];
                 swing.Remaining = Mathf.Max(0, swing.Remaining - deltaTime);
-                player.TryDodge(swing.Remaining > period - windup - activeDuration);
+                player.ResolveDefense(swing.Remaining > period - windup - activeDuration);
                 bool requested = player.ConsumeAttack();
                 if (targets[i].Current == 0)
                     continue;
