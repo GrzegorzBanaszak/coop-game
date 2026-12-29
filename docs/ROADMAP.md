@@ -21,7 +21,7 @@ Wyniki kolejnych prób i ograniczenia zapisujemy w [dzienniku prac](PROGRESS.md)
 Obowiązują szczegółowe [próby odbiorowe MVP 0.1](MVP.md). Po M1.2 powtórzyć test ścian, narożników i ruchu wzdłuż krawędzi Nowicjuszem. W M1.4 sprawdzić także porażkę, wynik jednoczesnych trafień i restart z zachowaniem składu.
 
 - [x] M1.1 — ręcznie przygotowana prostokątna sala top-down 3/4. Sprawdzić kolizje przy każdej ścianie i w narożnikach.
-- [ ] M1.2 — prefabrykat Nowicjusza z tymczasową bronią i [wejście](CONTROLS.md). Sprawdzić dołączanie 1–4 padów, wyłączną kontrolę własnej postaci, ruch analogowy w ośmiu kierunkach bez przyspieszenia po skosie, pauzę i odzyskanie kontrolera.
+- [x] M1.2 — prefabrykat Nowicjusza z tymczasową bronią i [wejście](CONTROLS.md). Sprawdzić dołączanie 1–4 padów, wyłączną kontrolę własnej postaci, ruch analogowy w ośmiu kierunkach bez przyspieszenia po skosie, pauzę i odzyskanie kontrolera. Testy wirtualne zaliczone. Próba fizyczna w M1.5.
 - [ ] M1.3 — oznaczenia i wspólna kamera. Rozstawić cztery postacie przy przeciwnych granicach i sprawdzić, czy cała walka mieści się w kadrze, znaczniki są rozpoznawalne i dolny HUD nie zakrywa postaci.
 - [ ] M1.4 — atak w czasie rzeczywistym, zdrowie i jeden przeciwnik. Sprawdzić obrażenia i pokonanie wroga solo oraz w grupie.
 - [ ] M1.5 — zapisać wyniki Edit Mode, Play Mode i konsoli. Uruchomić build Windows. Uzyskać potwierdzenie właściciela po próbie czterech fizycznych padów. Oddzielić wyniki symulacji od próby sprzętowej.

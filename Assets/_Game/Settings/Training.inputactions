@@ -1,0 +1,118 @@
+{
+    "name": "Training",
+    "maps": [
+        {
+            "name": "Gameplay",
+            "id": "d438ae3f-7cdd-48a7-b455-000000000001",
+            "actions": [
+                {
+                    "name": "Move",
+                    "type": "Value",
+                    "id": "d438ae3f-7cdd-48a7-b455-000000000002",
+                    "expectedControlType": "Vector2",
+                    "initialStateCheck": true
+                },
+                {
+                    "name": "Attack",
+                    "type": "Button",
+                    "id": "d438ae3f-7cdd-48a7-b455-000000000003",
+                    "expectedControlType": "Button",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Pause",
+                    "type": "Button",
+                    "id": "d438ae3f-7cdd-48a7-b455-000000000004",
+                    "expectedControlType": "Button",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Ready",
+                    "type": "Button",
+                    "id": "d438ae3f-7cdd-48a7-b455-000000000005",
+                    "expectedControlType": "Button",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Leave",
+                    "type": "Button",
+                    "id": "d438ae3f-7cdd-48a7-b455-000000000006",
+                    "expectedControlType": "Button",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "d438ae3f-7cdd-48a7-b455-000000000007",
+                    "path": "<Gamepad>/leftStick",
+                    "groups": "Gamepad",
+                    "action": "Move"
+                },
+                {
+                    "name": "",
+                    "id": "d438ae3f-7cdd-48a7-b455-000000000008",
+                    "path": "<Gamepad>/buttonWest",
+                    "groups": "Gamepad",
+                    "action": "Attack"
+                },
+                {
+                    "name": "",
+                    "id": "d438ae3f-7cdd-48a7-b455-000000000009",
+                    "path": "<Gamepad>/start",
+                    "groups": "Gamepad",
+                    "action": "Pause"
+                },
+                {
+                    "name": "",
+                    "id": "d438ae3f-7cdd-48a7-b455-000000000010",
+                    "path": "<Gamepad>/buttonSouth",
+                    "groups": "Gamepad",
+                    "action": "Ready"
+                },
+                {
+                    "name": "",
+                    "id": "d438ae3f-7cdd-48a7-b455-000000000011",
+                    "path": "<Gamepad>/buttonEast",
+                    "groups": "Gamepad",
+                    "action": "Leave"
+                }
+            ]
+        },
+        {
+            "name": "Lobby",
+            "id": "d438ae3f-7cdd-48a7-b455-000000000012",
+            "actions": [
+                {
+                    "name": "Join",
+                    "type": "PassThrough",
+                    "id": "d438ae3f-7cdd-48a7-b455-000000000013",
+                    "expectedControlType": "Button",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "d438ae3f-7cdd-48a7-b455-000000000014",
+                    "path": "<Gamepad>/start",
+                    "groups": "Gamepad",
+                    "action": "Join"
+                }
+            ]
+        }
+    ],
+    "controlSchemes": [
+        {
+            "name": "Gamepad",
+            "bindingGroup": "Gamepad",
+            "devices": [
+                {
+                    "devicePath": "<Gamepad>",
+                    "isOptional": false,
+                    "isOR": false
+                }
+            ]
+        }
+    ]
+}

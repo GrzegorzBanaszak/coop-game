@@ -19,6 +19,9 @@ Tymczasowe kafle [sali MVP](MVP.md) powstały lokalnie w Unity bez PixelLab i ze
 | TrainingFloorA | Kafel podłogi | Unity Texture2D | — | — | — | _Game/Art/Tilesets/TrainingFloorA.png | 18f8ee2a47613fb41960e17e91291475 |
 | TrainingFloorB | Kafel podłogi | Unity Texture2D | — | — | — | _Game/Art/Tilesets/TrainingFloorB.png | 036cf07ceb87dbd4797e58404c300c70 |
 | TrainingWall | Kafel ściany | Unity Texture2D | — | — | — | _Game/Art/Tilesets/TrainingWall.png | d34b46df795632c4eabb554453b30492 |
+| Guard | Strażnik | Unity Texture2D | — | — | — | _Game/Art/Characters/Guard.png | 272d954264649054ea8db60cb3717d38 |
+| Novice | Nowicjusz | Unity Texture2D | — | — | — | _Game/Art/Characters/Novice.png | b1a3f055c4c25b8469ecc48e8b742b2a |
+| ShortSword | Krótki miecz | Unity Texture2D | — | — | — | _Game/Art/Characters/ShortSword.png | 731470fa30916c24fa1edc71094ae68f |
 
 ## Pochodzenie i odbiór
 
@@ -27,6 +30,9 @@ Tymczasowe kafle [sali MVP](MVP.md) powstały lokalnie w Unity bez PixelLab i ze
 | TrainingFloorA | 2026-12-29 | C#, wzór kamienia, seed 1 | 16 × 16 px | 16, środek | Własny wzór projektu | 0 zł | Widoczny w Prototype |
 | TrainingFloorB | 2026-12-29 | C#, wzór kamienia, seed 2 | 16 × 16 px | 16, środek | Własny wzór projektu | 0 zł | Widoczny w Prototype |
 | TrainingWall | 2026-12-29 | C#, wzór kamienia, seed 3 | 16 × 16 px | 16, środek | Własny wzór projektu | 0 zł | Widoczny w Prototype |
+| Guard | 2026-12-29 | C#, ręczna siatka pikseli | 32 × 32 px, 1 klatka | 16, środek | Własny wzór projektu | 0 zł | Placeholder M1, Point, RGBA, bez mipmap i kompresji |
+| Novice | 2026-12-29 | C#, ręczna siatka pikseli | 32 × 32 px, 1 klatka | 16, środek | Własny wzór projektu | 0 zł | Placeholder M1, Point, RGBA, bez mipmap i kompresji |
+| ShortSword | 2026-12-29 | C#, ręczna siatka pikseli | 32 × 32 px, 1 klatka | 16, środek | Własny wzór projektu | 0 zł | Placeholder M1, Point, RGBA, bez mipmap i kompresji |
 
 Połącz oba wpisy tym samym kluczem lokalnym. Dla animacji lub wariantu zachowaj odniesienie do postaci bazowej. ID zadania służy do śledzenia generacji. Po ukończeniu zapisz osobno ID zwróconego zasobu. Jeśli pole nie dotyczy wpisu, wstaw kreskę. Brak potwierdzonej licencji oznacz jako wymagający weryfikacji.
 

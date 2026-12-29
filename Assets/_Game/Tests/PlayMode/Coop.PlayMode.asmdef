@@ -1,0 +1,13 @@
+{
+    "name": "Coop.PlayMode",
+    "rootNamespace": "Coop",
+    "references": [
+        "Coop.Runtime",
+        "Unity.InputSystem"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ],
+    "includePlatforms": [],
+    "autoReferenced": false
+}

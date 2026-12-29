@@ -1,0 +1,7 @@
+{
+    "name": "Coop.Runtime",
+    "rootNamespace": "Coop",
+    "references": [
+        "Unity.InputSystem"
+    ]
+}

@@ -1,19 +1,21 @@
 # Sterowanie lokalne
 
-Plan dla 1–4 graczy na jednym ekranie. Każdy gracz otrzymuje własny PlayerInput, indeks, oznaczenie i osobny pad. Poniższe przypisania Xbox są propozycją do testów.
+W scenie Prototype każdy z 1–4 graczy ma własny PlayerInput. Mapy Lobby i Gameplay korzystają z [Training.inputactions](../Assets/_Game/Settings/Training.inputactions). Podpowiedzi używają oznaczeń Xbox.
 
 | Input Action | Wejście | Warunek |
 |---|---|---|
-| Join | Start | Nieprzypisany pad i wolne miejsce w sesji. |
+| Join | Start | Wolny pad w lobby lub przejęcie brakującego miejsca. |
 | Move | Lewy analog | Ruch względem ekranu z martwą strefą. |
-| Attack | X | Podstawowy atak własnej postaci. |
-| Pause | Start | Pad przypisany do gracza. |
+| Attack | X | Cios przed siebie w ostatnim kierunku ruchu. Podczas zapowiedzi można wyjść poza okrąg. |
+| Pause | Start | Przypisany pad w lobby lub w walce. Kolejne naciśnięcie wznawia grę. |
+| Ready | A | Dowolny gracz rozpoczyna rundę lub powtarza próbę po wyniku. |
+| Leave | B | W lobby, pauzie lub po wyniku zwalnia wszystkie miejsca. |
 
 Pojedyncze naciśnięcie Start przy dołączeniu nie może równocześnie wywołać pauzy. Celowanie, unik, interakcję i umiejętności dodamy wraz z odpowiednimi mechanikami.
 
 ## Próba z fizycznymi kontrolerami
 
-W [MVP 0.1](MVP.md) dołączanie jest otwarte przed rundą. W trakcie walki można odzyskać swój pad. Przy M1.4 opisz akcje startu, ponowienia próby i powrotu do dołączania oraz pokaż podpowiedzi w grze.
+Po utracie połączenia gra czeka i pokazuje numer brakującego gracza. Przywróć pad lub naciśnij Start na wolnym urządzeniu. Jeżeli brakuje kilku urządzeń, przypisuj je w kolejności numerów na ekranie. Po wymianie poprzedni pad traci swoje miejsce. Pełny [protokół próby](M1_RESULTS.md) obejmuje również odłączenie podczas zapowiedzi.
 
 1. Dołącz jednym padem. Sprawdź ruch w ośmiu kierunkach XY, zachowanie siły wychylenia, brak przyspieszenia po skosie i bezruch po puszczeniu analoga.
 2. Dołącz trzy kolejne pady. Sprawdź unikalne oznaczenia oraz brak podwójnego dołączenia. Dodatkowe urządzenie nie może utworzyć piątej postaci.

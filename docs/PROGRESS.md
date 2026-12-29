@@ -1,5 +1,11 @@
 # Stan projektu
 
+## 2026-12-29 — M1.2 · Drużyna lokalna i integracja Prototype
+
+Scena startowa Prototype korzysta z Training.inputactions, PlayerInputManager, prefabrykatu Nowicjusza, czterech punktów startowych i dotychczasowych ścian M1.1. Powiązane komponenty sesji, HUD-u i walki zapisano razem z referencjami sceny. Tymczasowe PNG opisuje [rejestr](ASSET_REGISTRY.md). [Sterowanie](CONTROLS.md) obejmuje także lobby, pauzę i wymianę pada.
+
+Unity 6000.7.1f1. Cztery przypadki ruchu w Edit Mode oraz sześć prób graczy w Play Mode zaliczone. Wirtualne pady zachowały rozdział wejść przy przecinaniu dróg, utracie P2, powrocie i wymianie urządzenia. Nowicjusz przeszedł próbę czterech ścian i narożników. Następny punkt odbioru to M1.3.
+
 ## 2026-12-29 — M0.AI.4 · Profile Anima
 
 Rozszerzono Tools/AssetGenerator, dodano AI/ComfyUI/profiles.json i osobny eksperyment AI/Benchmarks/Anima/20261229-153119. Zaktualizowano COMFYUI i ROADMAP. [Raport](MODEL_BENCHMARK.md) opisuje 9 wyników i przerwaną próbę bez PNG, brak części pomiarów portretów oraz ograniczenia testów Face Detailer i inpaintingu.
