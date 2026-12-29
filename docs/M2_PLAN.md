@@ -17,9 +17,9 @@
 
 ## M2.1 — przewidywalne trafienia
 
-- [ ] Prześledź działanie dotychczasowego ataku. Zachowaj sprawdzone reguły M1, w tym wynik jednoczesnych trafień. Uzupełnij brakujące fazy przygotowania, aktywnego trafienia i powrotu do gotowości.
-- [ ] Ustal, kiedy zapamiętywany jest kierunek, zasięg i obszar ciosu. Tylko faza aktywna zadaje obrażenia. Jeden zamach może trafić każdy uprawniony cel najwyżej raz, również przy kilku colliderach.
-- [ ] Umieść parametry w istniejącym mechanizmie konfiguracji projektu. Dodaj opcjonalny podgląd obszaru trafienia w edytorze.
+- [x] Prześledź działanie dotychczasowego ataku. Zachowaj sprawdzone reguły M1, w tym wynik jednoczesnych trafień. Uzupełnij brakujące fazy przygotowania, aktywnego trafienia i powrotu do gotowości.
+- [x] Ustal, kiedy zapamiętywany jest kierunek, zasięg i obszar ciosu. Tylko faza aktywna zadaje obrażenia. Jeden zamach może trafić każdy uprawniony cel najwyżej raz, również przy kilku colliderach.
+- [x] Umieść parametry w istniejącym mechanizmie konfiguracji projektu. Dodaj opcjonalny podgląd obszaru trafienia w edytorze.
 
 **Odbiór** — testy celu tuż wewnątrz i na zewnątrz zasięgu, celu za plecami przy ataku kierunkowym, kilku klatek kontaktu, ponownego ataku oraz jednoczesnego trafienia. Porównaj zmianę HP z oczekiwanym wynikiem.
 

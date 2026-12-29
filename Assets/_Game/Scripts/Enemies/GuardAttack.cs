@@ -14,6 +14,10 @@ namespace Coop
         [SerializeField, Min(0)] private float recoveryDuration = 1.2f;
         [SerializeField, Min(1)] private int damage = 1;
 
+        [SerializeField, Min(0.01f)] private float activeDuration = 0.12f;
+
+        private float activeRemaining;
+        private readonly HashSet<Health> struck = new();
         private float warningRemaining;
         private float recoveryRemaining;
 
@@ -23,34 +27,57 @@ namespace Coop
 
         public void Reset()
         {
+            activeRemaining = 0;
+            struck.Clear();
             warningRemaining = 0;
             recoveryRemaining = 0;
         }
 
         public void Tick(Transform guard, IReadOnlyList<Health> targets, float deltaTime)
         {
-            if (recoveryRemaining > 0)
+            if (recoveryRemaining > 0 && activeRemaining <= 0)
             {
                 recoveryRemaining -= deltaTime;
                 return;
             }
 
             Vector2 origin = guard.position;
-            if (Warning)
+            bool opening = Warning;
+            if (opening)
             {
                 warningRemaining -= deltaTime;
-                if (!Warning)
-                {
-                    foreach (var target in targets)
-                    {
-                        if (Vector2.Distance(origin, target.transform.position) <= radius)
-                            target.TakeDamage(damage);
-                    }
-                    recoveryRemaining = recoveryDuration;
-                }
+                if (Warning)
+                    return;
+
+                struck.Clear();
+                activeRemaining = activeDuration + warningRemaining;
+                recoveryRemaining = recoveryDuration + warningRemaining;
+            }
+            else if (activeRemaining > 0)
+            {
+                activeRemaining -= deltaTime;
+                recoveryRemaining -= deltaTime;
+            }
+            else
+            {
+                Approach(guard, targets, origin, deltaTime);
                 return;
             }
 
+            // Resolve the opening even when a long step crosses the entire active window.
+            if (opening || activeRemaining > 0)
+            {
+                foreach (var target in targets)
+                {
+                    if (target.Current > 0 && Vector2.Distance(origin, target.transform.position) <= radius &&
+                        struck.Add(target))
+                        target.TakeDamage(damage);
+                }
+            }
+        }
+
+        private void Approach(Transform guard, IReadOnlyList<Health> targets, Vector2 origin, float deltaTime)
+        {
             var nearestDistance = float.PositiveInfinity;
             Vector2 nearest = origin;
             foreach (var target in targets)

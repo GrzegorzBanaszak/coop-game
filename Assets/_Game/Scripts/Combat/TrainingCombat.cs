@@ -17,9 +17,20 @@ namespace Coop
         [SerializeField, Min(0)] private float cooldown = 0.45f;
         [SerializeField, Min(1)] private int damage = 1;
 
+        [SerializeField, Min(0)] private float windup = 0.06f;
+        [SerializeField, Min(0.01f)] private float activeDuration = 0.1f;
+
+        private struct Swing
+        {
+            public float Remaining;
+            public Vector2 Direction;
+            public float Reach;
+            public bool Hit;
+        }
+
         private readonly List<Novice> roster = new(4);
         private readonly List<Health> targets = new(4);
-        private readonly float[] cooldowns = new float[4];
+        private readonly Swing[] swings = new Swing[4];
         private RoundPhase phase;
 
         public Transform Guard => guard;
@@ -58,7 +69,7 @@ namespace Coop
             for (int i = 0; i < roster.Count; i++)
             {
                 targets[i].ResetHealth(playerHealth);
-                cooldowns[i] = 0;
+                swings[i] = default;
                 roster[i].ConsumeAttack();
             }
         }
@@ -69,20 +80,41 @@ namespace Coop
                 return phase;
 
             Health enemy = GuardHealth;
+            float period = Mathf.Max(cooldown, windup + activeDuration);
             for (int i = 0; i < roster.Count; i++)
             {
                 var player = roster[i];
-                cooldowns[i] -= deltaTime;
-                if (!player.ConsumeAttack() || targets[i].Current == 0 || cooldowns[i] > 0)
+                ref Swing swing = ref swings[i];
+                swing.Remaining = Mathf.Max(0, swing.Remaining - deltaTime);
+                bool requested = player.ConsumeAttack();
+                if (targets[i].Current == 0)
                     continue;
 
-                cooldowns[i] = cooldown;
-                Swung?.Invoke(player);
+                if (requested && swing.Remaining == 0)
+                {
+                    swing = new Swing
+                    {
+                        Remaining = period,
+                        Direction = player.Facing,
+                        Reach = reach
+                    };
+                    Swung?.Invoke(player);
+                }
+
+                // The arc follows the wielder's feet. Turning cannot redirect a swing.
+                float elapsed = period - swing.Remaining;
+                if (swing.Hit || swing.Remaining <= 0 || elapsed + 0.00001f < windup ||
+                    elapsed + 0.00001f >= windup + activeDuration)
+                    continue;
+
                 Vector2 offset = guard.position - player.transform.position;
                 float distance = offset.magnitude;
-                bool withinReach = distance <= reach || Mathf.Approximately(distance, reach);
-                if (withinReach && (distance == 0 || Vector2.Dot(player.Facing, offset) > 0))
+                if ((distance <= swing.Reach || Mathf.Approximately(distance, swing.Reach)) &&
+                    (distance == 0 || Vector2.Dot(swing.Direction, offset) > 0))
+                {
+                    swing.Hit = true;
                     enemy.TakeDamage(damage);
+                }
             }
 
             // A strike already due this step lands even if the swords just killed the guard.

@@ -27,7 +27,13 @@ namespace Coop
         private void Start() => tint = novice ? TrainingHud.PlayerColor(novice.Index) : body.color;
 
         private void Flash() => flash = 0.13f;
-        public void Swing() => swing = 0.16f;
+        private Vector2 swingDirection;
+
+        public void Swing()
+        {
+            swingDirection = novice.Facing;
+            swing = 0.16f;
+        }
 
         public void ResetEffects()
         {
@@ -45,7 +51,7 @@ namespace Coop
                 return;
 
             sword.enabled = health.Current > 0;
-            Vector2 aim = swing > 0 ? novice.Facing : new Vector2(0.65f, 0.75f);
+            Vector2 aim = swing > 0 ? swingDirection : new Vector2(0.65f, 0.75f);
             sword.transform.localPosition = Vector2.up * 0.45f + aim * (swing > 0 ? 0.9f : 0.54f);
             sword.transform.up = aim;
             sword.color = swing > 0 ? Color.yellow : Color.white;

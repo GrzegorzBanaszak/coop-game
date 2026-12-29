@@ -1,5 +1,11 @@
 # Stan projektu
 
+## 2026-12-29 — M2.1 · Przewidywalne trafienia
+
+TrainingCombat zapamiętuje przy X kierunek i zasięg półkola 1,5 pola. Środek podąża za graczem. Przygotowanie 0,06 s, aktywność 0,10 s, powrót do gotowości po 0,45 s od początku. FighterView zachowuje kierunek zamachu. GuardAttack zachowuje sekundową zapowiedź i 1,2 s od uderzenia do gotowości, w tym 0,12 s aktywności. Jeden cel Health otrzymuje najwyżej 1 obrażenie na zamach. Zwycięstwo ma pierwszeństwo przy równoczesnym nokaucie.
+
+Pierwsza próba 22/24. Poprawiono odliczanie przerwy od otwarcia ciosu oraz pozycję celu podczas testu pudła. Unity 6000.7.1f1, kompilacja PASS, Edit Mode i Play Mode 24/24, konsola 0 błędów i ostrzeżeń. CombatTests sprawdza oba brzegi zasięgu, plecy, obrót, dwa collidery, kolejne kroki, ponowienie, kilku graczy i wspólny ostatni cios. Zaktualizowano plan i roadmapę. Następny krok M2.2.
+
 ## 2026-12-29 — M2.0 · Weryfikacja M1
 
 Właściciel potwierdził ukończenie M1 i wybrał czas rzeczywisty z unikiem B. Cała czwórka odnajdywała postacie, widziała zapowiedź i zdążyła reagować. Pozostajemy przy tym tempie, bo umożliwiło reakcję całej grupie. Brak zgłoszonych trudności ze sterowaniem, kadrem i efektami. [Historyczna symulacja](M1_RESULTS.md) obejmowała 1–4 wirtualne pady. Osobno po porażce pozostaje ponowienie z tym samym składem i pełnym HP. Brak indywidualnej oceny konsekwencji przez graczy.

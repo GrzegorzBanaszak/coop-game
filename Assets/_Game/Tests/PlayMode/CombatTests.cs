@@ -84,9 +84,10 @@ namespace Coop.Tests
                     PressAndRelease(pad.buttonWest);
                 yield return null;
                 yield return new WaitForFixedUpdate();
+                yield return new WaitForSeconds(0.09f);
                 hp = Mathf.Max(0, hp - count);
                 Assert.AreEqual(hp, combat.GuardHealth.Current);
-                yield return new WaitForSeconds(0.48f);
+                yield return new WaitForSeconds(0.39f);
             }
             Assert.AreEqual(RoundPhase.Victory, session.Phase);
             Assert.IsFalse(combat.Warning);
@@ -145,6 +146,83 @@ namespace Coop.Tests
         }
 
         [UnityTest]
+        public IEnumerator SwordLocksDirectionAndHitsOncePerActiveWindow()
+        {
+            var pad = Join();
+            yield return null;
+            var session = party.GetComponent<GameSession>();
+            session.enabled = false;
+            session.Ready();
+            var combat = session.Combat;
+            var player = party.Players[0];
+            yield return new WaitForFixedUpdate();
+            PressAndRelease(pad.buttonWest);
+            yield return null;
+            Vector3 origin = player.transform.position;
+            combat.Guard.position = origin + Vector3.down;
+            combat.Tick(0.02f);
+            Assert.AreEqual(12, combat.GuardHealth.Current);
+            Set(pad.leftStick, Vector2.up);
+            yield return null;
+            yield return new WaitForFixedUpdate();
+            Assert.Greater(player.Facing.y, 0);
+            origin = player.transform.position;
+            combat.Guard.position = origin + Vector3.up;
+            combat.Tick(0.06f);
+            Assert.AreEqual(12, combat.GuardHealth.Current);
+            combat.Guard.position = origin + Vector3.down * 1.501f;
+            combat.Tick(0.02f);
+            Assert.AreEqual(12, combat.GuardHealth.Current);
+            combat.Guard.gameObject.AddComponent<CircleCollider2D>();
+            combat.Guard.gameObject.AddComponent<BoxCollider2D>();
+            combat.Guard.position = origin + Vector3.down * 1.499f;
+            combat.Tick(0.02f);
+            Assert.AreEqual(11, combat.GuardHealth.Current);
+            combat.Tick(0.02f);
+            combat.Tick(0.2f);
+            Assert.AreEqual(11, combat.GuardHealth.Current);
+            combat.Tick(0.2f);
+            PressAndRelease(pad.buttonWest);
+            yield return null;
+            combat.Guard.position = player.transform.position + Vector3.up * 1.5f;
+            combat.Tick(0.02f);
+            combat.Tick(0.06f);
+            Assert.AreEqual(10, combat.GuardHealth.Current);
+        }
+
+        [UnityTest]
+        public IEnumerator GuardHitsEachTargetOnceIncludingLateEntry()
+        {
+            Join();
+            yield return null;
+            Join();
+            yield return null;
+            var session = party.GetComponent<GameSession>();
+            session.enabled = false;
+            session.Ready();
+            yield return new WaitForFixedUpdate();
+            var combat = session.Combat;
+            var first = party.Players[0].GetComponent<Health>();
+            var second = party.Players[1].GetComponent<Health>();
+            combat.Guard.position = first.transform.position + Vector3.down;
+            second.transform.position = combat.Guard.position + Vector3.right * 2.001f;
+            combat.Tick(0.02f);
+            combat.Tick(0.98f);
+            Assert.AreEqual(5, first.Current);
+            combat.Tick(0.03f);
+            Assert.AreEqual(4, first.Current);
+            Assert.AreEqual(5, second.Current);
+            second.transform.position = combat.Guard.position + Vector3.right * 1.999f;
+            combat.Tick(0.02f);
+            combat.Tick(0.02f);
+            Assert.AreEqual(4, first.Current);
+            Assert.AreEqual(4, second.Current);
+            combat.Tick(0.2f);
+            Assert.AreEqual(4, first.Current);
+            Assert.AreEqual(4, second.Current);
+        }
+
+        [UnityTest]
         public IEnumerator MissCostsCooldownAndFinalBlowsResolveTogether()
         {
             var pad = Join();
@@ -168,7 +246,6 @@ namespace Coop.Tests
 
             PressAndRelease(pad.buttonWest);
             yield return null;
-            combat.Guard.position = player.transform.position + Vector3.down;
             combat.Tick(0.1f);
             Assert.AreEqual(1, swings);
             Assert.AreEqual(12, combat.GuardHealth.Current);
@@ -178,7 +255,9 @@ namespace Coop.Tests
             PressAndRelease(pad.buttonWest);
             yield return null;
             combat.Guard.position = player.transform.position + Vector3.down;
-            Assert.AreEqual(RoundPhase.Victory, combat.Tick(0.91f));
+            Assert.AreEqual(RoundPhase.Fighting, combat.Tick(0.84f));
+            Assert.AreEqual(1, combat.GuardHealth.Current);
+            Assert.AreEqual(RoundPhase.Victory, combat.Tick(0.07f));
             Assert.AreEqual(0, health.Current);
             Assert.AreEqual(0, combat.GuardHealth.Current);
             Assert.AreEqual(2, swings);
