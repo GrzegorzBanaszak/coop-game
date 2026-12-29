@@ -1,5 +1,9 @@
 # Stan projektu
 
+## 2026-12-29 — M1.3 · Kamera i HUD
+
+TrainingFrame i TrainingHud na Main Camera utrzymują salę oraz dolny pas o wysokości 32 px w skali bazowej. Znaczniki P1–P4 rozchodzą się przy nałożeniu i ustępują miejsca strażnikowi. CameraTests w Play Mode zaliczony dla czterech narożników, wspólnego środka i zapowiedzi przy dolnej prawej ścianie. Rendery 480 × 270 i 1920 × 1080 dały skalę 1× i 4×, zapas nad HUD-em 7 i 28 px. Zrzut z czterema symulowanymi padami w Logs/M1-team.png. Przy nieparzystym podglądzie edytor wyświetla komunikat Pixel Perfect Camera. Następny punkt odbioru to M1.4.
+
 ## 2026-12-29 — M1.2 · Drużyna lokalna i integracja Prototype
 
 Scena startowa Prototype korzysta z Training.inputactions, PlayerInputManager, prefabrykatu Nowicjusza, czterech punktów startowych i dotychczasowych ścian M1.1. Powiązane komponenty sesji, HUD-u i walki zapisano razem z referencjami sceny. Tymczasowe PNG opisuje [rejestr](ASSET_REGISTRY.md). [Sterowanie](CONTROLS.md) obejmuje także lobby, pauzę i wymianę pada.
