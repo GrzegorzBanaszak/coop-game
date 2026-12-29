@@ -26,7 +26,7 @@ Dla nowej postaci zacznij od pustego references.versions. Po osobistej akceptacj
 & $py -B $ai register --character elena --source approved.png --version v2 --origin 'autor, źródło, data lub id generacji' --approved
 ```
 
-Wstaw zwróconą parę do references.versions. Dopisz id do additional albo ręcznie ustaw master na nowy identyfikator i usuń go z additional. Zachowaj stare wersje do odtwarzania. register zapisuje nowy PNG w References w trybie wyłącznym. Nie modyfikuje manifestu. Polecenie character sprawdza schemat i SHA-256. Pliki referencji są lokalne. Po sklonowaniu przywróć dokładnie zatwierdzony plik o podanym hashu z własnego archiwum. Elena v1 pochodzi z dostarczonego master.png, zgodnego bajtowo z M0.AI.1. Zatwierdzenie wzorca nie jest zgodą na import do gry.
+Wstaw zwróconą parę do references.versions. Dopisz id do additional albo ręcznie ustaw master na nowy identyfikator i usuń go z additional. Zachowaj stare wersje do odtwarzania. register zapisuje nowy PNG w References w trybie wyłącznym. Nie modyfikuje manifestu. Polecenie character sprawdza schemat i SHA-256. Zatwierdzone referencje przechowujemy w Git LFS. Po sklonowaniu pobierz je przez git lfs pull. Elena v1 pochodzi z dostarczonego master.png, zgodnego bajtowo z M0.AI.1. Zatwierdzenie wzorca nie jest zgodą na import do gry.
 
 ## Grafy
 
@@ -38,7 +38,7 @@ Wstaw zwróconą parę do references.versions. Dopisz id do additional albo ręc
 
 ## Kontrola i odtworzenie
 
-W AI/Generated każda próba ma osobny katalog. plan.json wiąże parametry z graph.json i jego hashem, job.json wskazuje zadanie, result.json zawiera czas w sekundach, hash wyniku i status pending. Maskę archiwizujemy jako mask.png. Odtworzenie przez generate --run ponownie sprawdza wejścia i przesyła pliki po ich hashu. Nie wymaga poprzedniej zawartości katalogu input serwera. Wagi i środowisko muszą odpowiadać oryginałowi. report sprawdza zakończone wyniki bieżącego wzorca, a compare robi planszę. Skontroluj też niepełne katalogi po błędach. Automaty sprawdzają wymiary, hashe, dekodowanie, metadane, alfę i zerową różnicę poza efektywną maską. Ręcznie porównaj oczy, twarz, włosy, strój, broszkę, proporcje, styl, scenę i emocje. Nie importuj wyników przed oceną.
+Każda próba ma lokalny katalog AI/.runs/<run>. Plik files.json wskazuje grafikę i ewentualną maskę w [katalogu wersji](ASSET_ORGANIZATION.md). plan.json wiąże parametry z graph.json i jego hashem, job.json wskazuje zadanie, result.json zawiera czas w sekundach, hash wyniku i status pending. Identyczne maski jednej postaci współdzielą plik. Stan w result.json jest historyczny. Bieżący status zawiera JSON obok grafiki. Odtworzenie przez generate --run ponownie sprawdza wejścia i przesyła pliki po ich hashu. Nie wymaga poprzedniej zawartości katalogu input serwera. Wagi i środowisko muszą odpowiadać oryginałowi. report sprawdza zakończone wyniki bieżącego wzorca, a compare robi planszę. Skontroluj też niepełne katalogi po błędach. Automaty sprawdzają wymiary, hashe, dekodowanie, metadane, alfę i zerową różnicę poza efektywną maską. Ręcznie porównaj oczy, twarz, włosy, strój, broszkę, proporcje, styl, scenę i emocje. Nie importuj wyników przed oceną.
 
 ## Licencje i przyszły trening
 

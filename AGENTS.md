@@ -83,7 +83,7 @@ Najpierw skonfiguruj tylko akcje Join, Move, Attack oraz Pause. Pozostałe dodaw
 
 ### ComfyUI dla Codexa
 
-Do portretów VN, emocji, ilustracji, koncepcji i teł używaj lokalnego CLI według [COMFYUI.md](docs/COMFYUI.md). Przed generacją sprawdź status, models, queue i validate. Przestrzegaj limitu obrazów, nie zamieniaj modeli po cichu i nie wystawiaj serwera poza loopback. Zachowuj wyniki w AI/Generated. Dopiero po akceptacji i kontroli licencji użyj promote oraz zaktualizuj rejestr. PixelLab pozostaje narzędziem do pixel artu, sprite’ów, animacji, wrogów i kafli.
+Do portretów VN, emocji, ilustracji, koncepcji i teł używaj lokalnego CLI według [COMFYUI.md](docs/COMFYUI.md). Przed generacją sprawdź status, models, queue i validate. Przestrzegaj limitu obrazów, nie zamieniaj modeli po cichu i nie wystawiaj serwera poza loopback. Przed generacją sprawdź istniejące zasoby postaci i jej zatwierdzone referencje. Każda grafika musi zostać automatycznie przypisana do postaci lub właściciela, kategorii i wersji przez [wspólny katalog assetów](docs/ASSET_ORGANIZATION.md). Nie pozostawiaj gotowych, rozpoznanych grafik w Generated i nie twórz alternatywnych struktur katalogów. Dopiero po akceptacji i kontroli licencji użyj promote oraz zaktualizuj rejestr. PixelLab pozostaje narzędziem do pixel artu, sprite’ów, animacji, wrogów i kafli.
 
 ### Stałość postaci (M0.AI.2)
 

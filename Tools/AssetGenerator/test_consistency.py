@@ -24,14 +24,14 @@ class ConsistencyTests(unittest.IsolatedAsyncioTestCase):
                                     require_alpha=False, outfit=None)
         self.person = read(character.CHARACTERS / "elena.json")
         self.master = character.png(Image.new("RGBA", (64, 64), (6, 8, 2, 128)))
-        self.file = self.root / "elena/References/master.png"
+        self.file = self.root / "Characters/elena/References/master.png"
         self.file.parent.mkdir(parents=True)
         self.file.write_bytes(self.master)
         self.person["references"]["versions"]["v1"].update(file="elena/References/master.png", sha256=character.digest(self.master))
         self.person["masks"]["v1"] = {"size": [64, 64], "mouth": [[24, 24, 40, 40]]}
-        ai.save(self.root / "elena.json", self.person)
-        self.enterContext(patch.object(character, "CHARACTERS", self.root))
-        self.enterContext(patch.object(ai, "RUNS", self.root))
+        ai.save(self.root / "Characters/elena.json", self.person)
+        self.enterContext(patch.object(character, "CHARACTERS", self.root / "Characters"))
+        self.enterContext(patch.object(ai, "RUNS", self.root / "Generated"))
 
     def test_scenes(self):
         first = consistency.plan(self.args)
@@ -93,13 +93,16 @@ class ConsistencyTests(unittest.IsolatedAsyncioTestCase):
         data = character.png(Image.new("RGB", (64, 64), "white"))
         client.request = AsyncMock(side_effect=[{"prompt_id": "id"}, history, data])
         result = await client.run(job.graph, "test", 2, job)
-        folder = self.root / result["run"]
+        self.assertIn("Characters/Elena/Portraits/neutral", result["relativePath"])
+        self.assertEqual(result["approvalStatus"], "generated")
+        self.assertFalse(any((self.root / "Generated/Pending").iterdir()))
+        folder = self.root / ".runs" / result["run"]
         meta, image = audit(folder)
         self.assertEqual(meta["approvalStatus"], "pending")
         self.assertEqual(image.getpixel((0, 0)), (6, 8, 2, 128))
         self.assertEqual(image.getchannel("A").getextrema(), (128, 128))
         self.assertEqual(consistency.replay(folder).graph, job.graph)
-        (folder / "mask.png").write_bytes(b"changed")
+        ai.run_file(folder, "mask.png").write_bytes(b"changed")
         with self.assertRaises(ValueError):
             audit(folder)
 

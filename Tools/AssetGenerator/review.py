@@ -5,7 +5,9 @@ from PIL import Image, ImageDraw, ImageFont
 
 from character import character, decode, reference, digest, outside_check
 from consistency import replay
-from workflow import RUNS, named, read, definition, COMFY
+from workflow import RUNS, read, definition, COMFY
+from assets import run_file, run_folder
+from organize import publish
 
 
 def audit(folder):
@@ -16,7 +18,7 @@ def audit(folder):
                 "maskHash width height generationTime outputFile approvalStatus").split()
     if any(field not in meta for field in required) or any(meta[k] != v for k, v in job.meta.items()):
         raise ValueError(f"Incomplete or inconsistent metadata: {folder.name}")
-    data = (folder / "image.png").read_bytes()
+    data = run_file(folder, "image.png").read_bytes()
     image = decode(data)
     if meta["outputHash"] != digest(data) or image.size != (meta["width"], meta["height"]):
         raise ValueError(f"Incorrect file: {folder.name}")
@@ -30,8 +32,9 @@ def audit(folder):
 def review(args):
     person = character(args.character)
     master = reference(person)
-    folders = ([named(RUNS, run) for run in args.runs] if args.runs else
-               [p.parent for p in sorted(RUNS.glob("*/result.json"), key=lambda p: p.stat().st_mtime)
+    records = [p for root in (RUNS, RUNS.parent / ".runs") for p in root.glob("*/result.json")]
+    folders = ([run_folder(RUNS, run) for run in args.runs] if args.runs else
+               [p.parent for p in sorted(records, key=lambda p: p.stat().st_mtime)
                 if read(p).get("referenceHash") == digest(master) and read(p).get("characterId") == args.character])
     results = [audit(folder) for folder in folders]
     if any(m["characterId"] != args.character or m["referenceHash"] != digest(master) for m, _ in results):
@@ -73,10 +76,14 @@ def review(args):
             top = y + 80 + i * 58
             draw.rectangle((x, top, x+16, top+16), outline="#ecbd72", width=2)
             draw.text((x+30, top-3), label, font=ImageFont.load_default(size=18), fill="#e2edf0")
-    target = RUNS / f"{args.character}-{args.command}-{uuid4().hex}.png"
+    target = RUNS / "Pending" / f"{args.character}-{args.command}-{uuid4().hex}.png"
+    target.parent.mkdir(parents=True, exist_ok=True)
     with target.open("xb") as file:
         board.save(file, format="PNG")
-    return dict(file=str(target), runs=[m["run"] for m, _ in results])
+    runs = [m["run"] for m, _ in results]
+    asset, = publish(RUNS, [target], dict(characterId=args.character, task=args.command, runs=runs,
+                       referenceId=person["references"]["master"], referenceHash=digest(master)))
+    return dict(file=asset["relativePath"], assetId=asset["assetId"], runs=runs)
 
 
 def master_label(data):

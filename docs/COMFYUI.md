@@ -32,6 +32,7 @@ Polecenia portrait, expression, scene, view i generate wysyłają po jednym zada
 & $py -B $ai generate --params params.json
 & $py -B $ai validate --run $run
 & $py -B $ai generate --run $run
+& $py -B $ai assets:approve --asset $assetId
 & $py -B $ai promote --run $run --category Portraits --approved
 ```
 
@@ -53,6 +54,6 @@ Parametry nadpisuje kolejno preset, postać i --params. Dla postaci obowiązuje 
 
 Dla nowego zaufanego grafu wybierz w ComfyUI Workflow → Export (API) lub Save (API Format) po włączeniu Dev Mode Options. Usuń dane lokalne i sekrety. W AI/ComfyUI/Workflows dodaj nazwany JSON i plik .map.json według anima (parametr → id, klasa, pole). Dodaj preset w Presets, uruchom validate. Walidator sprawdza klasy, wejścia, połączenia, enumy, zakresy, batch 1 i jedno wyjście SaveImage. Ostatecznej walidacji dokonuje serwer. Używaj tylko sprawdzonych grafów generujących pojedynczy obraz. Kolejne workflow mogą wymagać rozszerzenia walidatora. Maskowane img2img i referencje mają własne grafy. Dodatkowe LoRA, usuwanie tła i upscale wymagają rozszerzenia grafów.
 
-Serwer ma katalogi ComfyUI/input i ComfyUI/output. W AI/Generated/<run> znajdują się graph.json (dokładne wejścia), job.json (id i wersja), result.json i image.png. Ponowienie używa grafu bez nowych nadpisań. Zachowaj te same wagi i środowisko, identyczność pikseli nie jest gwarantowana. Sprawdź licencję, kadr i osadzone w PNG prompty przed publikacją. Po akceptacji promote kopiuje bez nadpisywania do Assets/_Game/Art w kategorii Portraits, Illustrations, Backgrounds, Loading lub Concept. Uzupełnij rejestr assetów, sprawdź import i zachowaj .meta Unity. Referencje dla PixelLab trzymaj poza Assets w AI/References.
+Serwer ma katalogi ComfyUI/input i ComfyUI/output. Od M0.AI.3 [organizator](ASSET_ORGANIZATION.md) automatycznie zapisuje wynik i JSON w katalogu wariantu. AI/.runs/<run> przechowuje oryginalne metadane i files.json. Ponowienie używa grafu bez nowych nadpisań. Zachowaj te same wagi i środowisko, identyczność pikseli nie jest gwarantowana. Sprawdź licencję, kadr i osadzone w PNG prompty przed publikacją. Po assets:approve polecenie promote kopiuje bez nadpisywania do Assets/_Game/Art w kategorii Portraits, Illustrations, Backgrounds, Loading lub Concept. Uzupełnij rejestr assetów, sprawdź import i zachowaj .meta Unity. Referencje dla PixelLab trzymaj poza Assets w AI/References.
 
 Przy odmowie połączenia sprawdź proces i port. Przy unavailable porównaj models z presetem. Nie pobieraj wag automatycznie. Po timeout (30 s na żądanie HTTP, domyślnie 600 s na oczekiwanie) sprawdź queue i /api/history/{prompt_id} z job.json. Timeout nie anuluje pracy GPU. Nie powtarzaj w ciemno.

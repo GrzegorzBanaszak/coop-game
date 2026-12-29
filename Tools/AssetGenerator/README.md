@@ -1,8 +1,10 @@
 # AssetGenerator
 
-Uruchom serwer zgodnie z [COMFYUI.md](../../docs/COMFYUI.md). W katalogu projektu ustaw $env:COMFY_HOME na katalog Portable. Pliki config.local.json i AI/Generated pozostają lokalne. Szczegóły procesu opisuje [M0.AI.2](../../docs/CHARACTER_CONSISTENCY.md).
+Uruchom serwer zgodnie z [COMFYUI.md](../../docs/COMFYUI.md). W katalogu projektu ustaw $env:COMFY_HOME na katalog Portable. Polecenia assets:* działają offline. Konfiguracja, historia i robocze warianty pozostają lokalne. Szczegóły procesu opisuje [M0.AI.2](../../docs/CHARACTER_CONSISTENCY.md).
 
 ## Bez generacji
+
+Po ustawieniu zmiennych poniżej użyj `& $py -B $ai assets:list --character elena`, `assets:missing`, `assets:validate` lub `assets:reindex`. Migracja, zatwierdzanie i cofanie są opisane w [organizacji assetów](../../docs/ASSET_ORGANIZATION.md). Każda nowa generacja zapisuje się automatycznie. Pole assetId identyfikuje wersję, run identyfikuje zadanie.
 
 ```powershell
 $py = Join-Path $env:COMFY_HOME 'python_embeded/python.exe'
@@ -16,6 +18,7 @@ $ai = 'Tools/AssetGenerator/ai.py'
 & $py -B $ai report --character elena --json
 & $py -B Tools/AssetGenerator/test_ai.py
 & $py -B Tools/AssetGenerator/test_consistency.py
+& $py -B Tools/AssetGenerator/test_assets.py
 ```
 
 character sprawdza definicję i pliki lokalnie. validate oraz --dry-run sprawdzają też schemat serwera bez uploadu i bez POST /prompt. Lista adapterów w samym węźle może zawierać pozycje do automatycznego pobrania. Sprawdź obecność wag w models. --json zwraca JSON na stdout lub błąd na stderr z kodem 1.

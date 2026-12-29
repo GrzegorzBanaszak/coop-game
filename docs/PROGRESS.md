@@ -1,5 +1,13 @@
 # Stan projektu
 
+## 2026-12-29 — M0.AI.3 · Organizacja grafik
+
+AssetGenerator zapisuje wersjonowane pary grafika + JSON, obsługuje indeksy, statusy, migrację i cofanie. Zmieniono CLI, odczyt prób i plansz, testy, reguły Git/LFS, AGENTS, ROADMAP, COMFYUI, CHARACTER_CONSISTENCY i README. Dodano [opis organizacji](ASSET_ORGANIZATION.md). Zatwierdzony master Eleny objęto LFS bez zmiany zawartości.
+
+Dry-run `AI/.migrations/7d036ed9a43a4a1aad2776f98765adac.json`. Manifest wykonania `AI/.migrations/32d9c8e245be427abe64170f1cd5d529.json`. Z 12 PNG powstało 10 odrębnych grafik, bez nierozpoznanych. Dwie dodatkowe kopie tej samej maski zastąpiły wskazania do wspólnego pliku. Zgodność SHA-256 dla 39/39 źródeł łącznie z 27 oryginalnymi JSON. Ponowienie znalazło 0 plików. Odczyt wszystkich 6 prób M0.AI.2 i walidacja katalogu działają. Cofanie sprawdzono na danych testowych.
+
+27 testów offline zaliczonych, w tym zapis współbieżny. Unity MCP bez błędów kompilacji i konsoli. Bez nowej inferencji, importu do Assets i Play Mode. Lokalna historia i robocze pliki wymagają osobnej kopii zapasowej. Następne pozostaje M1.2.
+
 ## 2026-12-29 — M0.AI.2 · Spójność postaci
 
 Rozszerzono Tools/AssetGenerator, AI/Characters/elena.json, AI/ComfyUI, .gitignore, AGENTS.md, ROADMAP.md i COMFYUI.md. Dodano [instrukcję](CHARACTER_CONSISTENCY.md) i [README CLI](../Tools/AssetGenerator/README.md). Poza repozytorium zainstalowano oficjalny Anima Base v1.0, adapter V2 r64 i węzeł ArcAnima 0.2.0. SHA-256 obu pobranych wag zgodne z Hugging Face. Serwer udostępnił cztery węzły adaptera. Wzorzec v1 użytkownika pozostał bez zmian.
@@ -15,7 +23,7 @@ Rozszerzono Tools/AssetGenerator, AI/Characters/elena.json, AI/ComfyUI, .gitigno
 | Złość | 758cf79e886043508bb26e28dd24d79a | 28,419 | 0 |
 | Smutek | 62dff1564a1f421f887c3253dacc1d6b | 28,419 | 0 |
 
-**Ocena wizualna.** Lokalna plansza AI/Generated/elena-compare-627735ff564e49a6902f163a5ba4273f.png. W scenach postać rozpoznawalna dzięki zielonym oczom, brązowym włosom z przedziałkiem, pelerynie i gorsetowi. Kontur i cieniowanie zbliżone. Różnią się kształt twarzy, proporcje sylwetki i wzór złotej broszki. W gildii jest lada i pergamin, w tawernie kubek i uśmiech, w lesie dynamiczny krok przypomina bieg, ujęcie jest bliższe frontalnemu. Wszystkie trzy emocje są czytelne, smutek ma wyraźne łzy. Mimika zachowuje pozę, ubiór i kadr. Wyniki oczekują na ocenę właściciela. Następne pozostaje M1.2.
+**Ocena wizualna.** Lokalna plansza AI/Characters/Elena/Comparisons/elena_comparison_contact_v002.png. W scenach postać rozpoznawalna dzięki zielonym oczom, brązowym włosom z przedziałkiem, pelerynie i gorsetowi. Kontur i cieniowanie zbliżone. Różnią się kształt twarzy, proporcje sylwetki i wzór złotej broszki. W gildii jest lada i pergamin, w tawernie kubek i uśmiech, w lesie dynamiczny krok przypomina bieg, ujęcie jest bliższe frontalnemu. Wszystkie trzy emocje są czytelne, smutek ma wyraźne łzy. Mimika zachowuje pozę, ubiór i kadr. Wyniki oczekują na ocenę właściciela. Następne pozostaje M1.2.
 
 ## 2026-12-29 — M0.AI.1 · Lokalne ComfyUI
 

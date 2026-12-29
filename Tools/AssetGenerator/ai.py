@@ -13,9 +13,11 @@ from PIL import Image
 
 # Portable Python isolates sys.path via python._pth.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from workflow import COMFY, ROOT, RUNS, named, options, prepare, read, validate
+from workflow import COMFY, ROOT, RUNS, options, prepare, read, validate
 from character import character, digest, register
 from consistency import plan, replay, submit
+from assets import Catalog, STATES, run_file, run_folder, token
+from organize import organize, publish, rollback
 
 
 def save(path, data):
@@ -32,7 +34,11 @@ def check_png(data):
 
 
 def promote(run, category):
-    source = named(RUNS, run) / "image.png"
+    source = run_file(run_folder(RUNS, run), "image.png")
+    if source.with_suffix(".json").exists():
+        record = read(source.with_suffix(".json"))
+        if record.get("approvalStatus") != "approved" or record["fileHash"] != digest(source.read_bytes()):
+            raise ValueError("Approve the verified version with assets:approve before promoting")
     check_png(source.read_bytes())
     folder = ROOT / "Assets/_Game/Art" / category
     folder.mkdir(parents=True, exist_ok=True)
@@ -67,9 +73,9 @@ class Client:
         if digest(actual) != digest(data):
             raise ValueError("Uploaded input mismatch")
 
-    async def run(self, graph, version, seconds, job=None):
+    async def run(self, graph, version, seconds, job=None, routing=None):
         run = uuid.uuid4().hex
-        folder = RUNS / run
+        folder = RUNS / "Pending" / run
         folder.mkdir(parents=True)
         save(folder / "graph.json", graph)
         if job:
@@ -104,12 +110,44 @@ class Client:
                 with (folder / "image.png").open("xb") as file:
                     file.write(data)
                 save(folder / "result.json", meta)
+                files = [folder / "image.png"]
+                if job and job.mask:
+                    files.append(folder / "mask.png")
+                asset = next(m for m in publish(RUNS, files, routing) if m["assetType"] != "mask")
+                meta.update(assetId=asset["assetId"], relativePath=asset["relativePath"],
+                            approvalStatus=asset["approvalStatus"])
                 return meta
         except TimeoutError:
             raise TimeoutError(f"Check queue before retrying: {pid} ({run})")
 
 
-async def execute(args):
+def execute(args):
+    if args.command.startswith("assets:"):
+        cat = Catalog(RUNS.parent)
+        action = args.command.split(":")[1]
+        if args.dry_run and action != "organize":
+            raise ValueError("Use --dry-run with assets:organize")
+        if action == "organize":
+            return organize(cat, args.dry_run)
+        if action == "rollback":
+            if not args.manifest:
+                raise ValueError("Supply --manifest")
+            return rollback(cat, args.manifest)
+        if action in ("approve", "status"):
+            if not args.asset or action == "status" and not args.state:
+                raise ValueError("Supply --asset and a target state")
+            return cat.status(args.asset, "approved" if action == "approve" else args.state)
+        with cat.lock():
+            if action == "reindex":
+                return {who: cat.index(who, True) for who in ([args.character] if args.character else cat.people())}
+            result = cat.index(args.character)
+            if action == "missing":
+                if not args.character:
+                    raise ValueError("Supply --character")
+                return result["missing"]
+            if action == "validate" and result["broken"]:
+                raise ValueError(result["broken"])
+            return result
     if args.dry_run and args.command in ("promote", "register", "sheet", "compare"):
         raise ValueError("Dry run applies to generation only")
     if args.command == "register":
@@ -126,6 +164,21 @@ async def execute(args):
         if not args.approved or not args.category or not args.run:
             raise ValueError("Requires --approved --category and --run")
         return promote(args.run, args.category)
+    if args.asset_type:
+        if args.command != "generate" or args.character or args.run:
+            raise ValueError("Use --asset-type with generic generate")
+        token(args.variant)
+        if args.asset_type != "ui":
+            token(args.owner)
+    if args.character and args.command in ("generate", "portrait", "view", "scene", "expression"):
+        cat = Catalog(RUNS.parent)
+        with cat.lock():
+            if cat.index(args.character)["broken"]:
+                raise ValueError("Fix broken assets before generation")
+    return asyncio.run(remote(args))
+
+
+async def remote(args):
     config = Path(__file__).with_name("config.local.json")
     cfg = read(config if config.exists() else config.with_name("config.example.json"))
     url = f"http://127.0.0.1:{int(cfg['port'])}"
@@ -150,13 +203,18 @@ async def execute(args):
         if seconds < 1:
             raise ValueError("Timeout must be positive")
         dry = args.dry_run or args.command == "validate" or args.limit == 0
+        routing = {}
         if args.run:
             if args.command not in ("validate", "generate") or args.character or args.params or args.preset:
                 raise ValueError("Use --run alone with validate or generate")
-            folder = named(RUNS, args.run)
+            folder = run_folder(RUNS, args.run)
             if (folder / "plan.json").exists():
                 return await submit(api, replay(folder), info, version, seconds, dry)
             graph = read(folder / "graph.json")
+            if (folder / "files.json").exists():
+                previous = read(run_file(folder, "image.png").with_suffix(".json"))
+                routing = {key: previous.get(key) for key in ("characterId", "assetType", "ownerId",
+                           "variant", "expressionId", "outfitId", "sceneId")}
         elif args.character or args.command in ("portrait", "expression", "scene", "view"):
             if not args.character or args.preset:
                 raise ValueError("Character jobs require --character and use dedicated presets")
@@ -168,13 +226,23 @@ async def execute(args):
         validate(graph, info)
         if dry:
             return {"valid": True, "nodes": len(graph)}
-        return await api.run(graph, version, seconds)
+        if args.asset_type:
+            routing = dict(assetType=args.asset_type, ownerId=args.owner, variant=args.variant)
+        return await api.run(graph, version, seconds, routing=routing)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=("status models workflows queue validate portrait generate promote "
-                                           "register character expression scene view sheet compare report").split())
+                                           "register character expression scene view sheet compare report "
+                                           "assets:list assets:organize assets:validate assets:reindex assets:missing "
+                                           "assets:approve assets:status assets:rollback").split())
+    parser.add_argument("--asset")
+    parser.add_argument("--state", choices=STATES)
+    parser.add_argument("--manifest")
+    parser.add_argument("--asset-type", choices=["environment", "item", "ui"])
+    parser.add_argument("--owner")
+    parser.add_argument("--variant", default="default")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--preset")
     parser.add_argument("--character")
@@ -199,7 +267,7 @@ if __name__ == "__main__":
     parser.add_argument("--approved", action="store_true")
     args = parser.parse_args()
     try:
-        print(json.dumps(asyncio.run(execute(args)), indent=None if args.json else 2))
+        print(json.dumps(execute(args), indent=None if args.json else 2))
     except Exception as error:
         message = f"{type(error).__name__}: {error}"
         print(json.dumps({"error": message}) if args.json else message, file=sys.stderr)

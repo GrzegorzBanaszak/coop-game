@@ -3,6 +3,7 @@ from dataclasses import dataclass
 
 from character import character, reference, prompts, mask_for, digest, decode, png, composite
 from workflow import COMFY, definition, read, prepare, validate, options
+from assets import run_file
 
 
 def single(graph, kind):
@@ -89,7 +90,9 @@ def plan(args):
                 referenceMegapixels=adapter.get("ref_megapixels"), denoise=sample["denoise"],
                 maskHash=digest(mask) if mask else None, width=width, height=height,
                 outputFile="image.png", approvalStatus="pending", requireAlpha=args.require_alpha,
-                task=args.command, label=label, emotion=args.expression, pose=pose, outfit=outfit)
+                task=args.command, label=label, emotion=args.expression, pose=pose, outfit=outfit,
+                region="custom" if args.mask else args.region,
+                assetType="outfit" if args.outfit and args.command in ("portrait", "generate") else args.command)
     return Plan(graph, meta, master, mask)
 
 
@@ -97,7 +100,7 @@ def replay(folder):
     meta = read(folder / "plan.json")
     person = character(meta["characterId"])
     master = reference(person, meta["referenceId"])
-    mask = (folder / "mask.png").read_bytes() if meta["maskHash"] else None
+    mask = run_file(folder, "mask.png").read_bytes() if meta["maskHash"] else None
     if digest(master) != meta["referenceHash"] or mask and digest(mask) != meta["maskHash"]:
         raise ValueError("Replay input hash mismatch")
     if digest((folder / "graph.json").read_bytes()) != meta["graphHash"]:

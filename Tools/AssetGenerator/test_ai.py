@@ -60,16 +60,16 @@ class Tests(unittest.IsolatedAsyncioTestCase):
         output = {"type": "output", "filename": "test.png", "subfolder": ""}
         history = {"id": {"status": {"completed": True}, "outputs": {"x": {"images": [output]}}}}
         client.request = AsyncMock(side_effect=[{"prompt_id": "id"}, history, self.png])
-        with patch.object(ai, "RUNS", self.root):
+        with patch.object(ai, "RUNS", self.root / "Generated"):
             result = await client.run(self.graph, "test", 2)
-        folder = self.root / result["run"]
+        folder = self.root / ".runs" / result["run"]
         self.assertEqual(json.loads((folder / "graph.json").read_text()), self.graph)
-        self.assertEqual((folder / "image.png").read_bytes(), self.png)
+        self.assertEqual(ai.run_file(folder, "image.png").read_bytes(), self.png)
 
     async def test_timeout(self):
         client = ai.Client(None, True)
         client.request = AsyncMock(side_effect=[{"prompt_id": "id"}, {}])
-        with patch.object(ai, "RUNS", self.root), self.assertRaises(TimeoutError):
+        with patch.object(ai, "RUNS", self.root / "Generated"), self.assertRaises(TimeoutError):
             await client.run(self.graph, "test", 0)
 
 

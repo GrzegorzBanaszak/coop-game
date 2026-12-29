@@ -13,6 +13,7 @@ Wyniki kolejnych prób i ograniczenia zapisujemy w [dzienniku prac](PROGRESS.md)
 
 - [x] M0.AI.1 — [lokalne CLI ComfyUI](COMFYUI.md) i pojedynczy test portretu na Anima Turbo.
 - [x] M0.AI.2 — [spójność postaci](CHARACTER_CONSISTENCY.md), wersjonowane referencje, adapter V2, maskowana mimika i porównanie sześciu prób Eleny. Akceptacja grafik pozostaje ręczna.
+- [x] M0.AI.3 — [automatyczna organizacja assetów](ASSET_ORGANIZATION.md), bezpieczna migracja, wersjonowanie, indeks i zatwierdzanie.
 
 ## M1 — prototyp lokalnej rozgrywki
 
