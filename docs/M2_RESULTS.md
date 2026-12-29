@@ -7,3 +7,7 @@ Unity 6000.7.1f1, Prototype, Windows. Próby Input System korzystają z wirtualn
 Początkowo 25/27. Po przeniesieniu sprawdzenia ataku z lobby do walki i synchronizacji odczytu kierunku powtórzono regresję M1, M2.1, M2.2 i osiem prób twin-stick. Edit Mode + Play Mode 35/35, kompilacja PASS, konsola 0 błędów i ostrzeżeń. Identyfikator Pipeline `fe378abb77f748c4aaeb105cecd74bf1`.
 
 Osłona działa na granicy ±60° włącznie i spowalnia o połowę. Zaokrąglamy końcowe obrażenia do najbliższego całego HP. Przy redukcji 70% strażnik zadaje 0 zamiast 1 HP w sektorze. Test 10 HP daje 3 z przodu i na granicy oraz 10 poza nią. Cios od tyłu zadaje pełne obrażenia.
+
+## M2.3 — PASS
+
+Edit Mode + Play Mode 43/43, kompilacja PASS, konsola 0 błędów i ostrzeżeń. Pipeline `a5f6b41cd711497fbaebfdb1ad2e0815`. GuardDecisionTests sprawdza remis, zmianę celu, wymianę miejsc, utratę celu, późne wejście i powrót po pudle. Przy remisie decyduje kolejność dołączenia, zmiana celu wymaga przewagi ponad 0,25 pola. Środek koła i kierunek pozostają stałe od zapowiedzi do końca aktywności, również po utracie celu. Nowy wybór po przerwie. Obrażenia obejmują całe oznaczone koło o promieniu 2.

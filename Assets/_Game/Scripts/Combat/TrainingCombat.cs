@@ -35,6 +35,7 @@ namespace Coop
 
         public Transform Guard => guard;
         public Health GuardHealth => guard.GetComponent<Health>();
+        public GuardAttack Telegraph => guardAttack;
         public bool Warning => guardAttack.Warning;
         public float Radius => guardAttack.Radius;
         public float WarningProgress => guardAttack.WarningProgress;
