@@ -1,5 +1,7 @@
 # Sterowanie lokalne
 
+**Prototype M2** · R2 / RT atakuje, L2 / LT osłania, × / A wykonuje unik. Przyciski □ / X, △ / Y, ○ / B i R1 / RB wybierają pocisk, obszar, cios i leczenie. Prawy analog przesuwa cel obszaru, R2 / RT zatwierdza, L1 / LB anuluje. [Stan prób](M2_RESULTS.md).
+
 W scenie Prototype każdy z 1–4 graczy ma własny PlayerInput. Mapy Lobby i Gameplay korzystają z [Training.inputactions](../Assets/_Game/Settings/Training.inputactions). Podpowiedzi używają oznaczeń Xbox.
 
 | Input Action | Wejście | Warunek |

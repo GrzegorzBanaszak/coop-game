@@ -1,5 +1,7 @@
 # Etapy realizacji
 
+**M2.6** · Kompilacja, 59/59 testów i build Windows PASS. **Próba czterech osób** pozostaje otwarta. [Raport odbioru](M2_RESULTS.md) zawiera wersję, parametry i checklistę.
+
 Wyniki kolejnych prób i ograniczenia zapisujemy w [dzienniku prac](PROGRESS.md). Kryteria akceptacji określa sekcja 8 [AGENTS.md](../AGENTS.md).
 
 ## M0 — przygotowanie projektu

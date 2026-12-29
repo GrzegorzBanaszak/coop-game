@@ -173,7 +173,7 @@ namespace Coop
         private static readonly string[] XboxButtons = { "X", "Y", "B", "RB" };
         private static readonly string[] NeutralButtons = { "W", "N", "E", "R" };
 
-        private static string SlotButton(Novice player, int slot)
+        public static string SlotButton(Novice player, int slot)
         {
             if (IsPlayStation(player))
                 return PsButtons[slot];

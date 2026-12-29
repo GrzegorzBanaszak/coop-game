@@ -1,5 +1,7 @@
 # M2 — walka i zachowanie przeciwnika
 
+**Stan techniczny M2** · M2.A, M2.3, M2.B, M2.4 i seria automatyczna M2.5 wykonane. **Próba czterech osób** pozostaje otwarta. [Raport odbioru](M2_RESULTS.md) zawiera wersję, parametry i checklistę.
+
 **Cel gracza** — kiedy wróg przygotowuje cios, każdy z 1–4 graczy potrafi rozpoznać zagrożenie, zejść z linii ataku i wykorzystać okazję do kontry. Po trafieniu wiadomo, kto otrzymał obrażenia i dlaczego.
 
 **Zakres** — istniejąca sala Prototype, Nowicjusz, tymczasowa broń, jeden przeciwnik i wspólna kamera. Zachowujemy obsługę padów i zasady zakończenia walki z M1. Wybór broni i klasy pozostają w M3. Nie dodajemy kolejnych lokacji, ekwipunku, zapisu ani docelowych grafik.

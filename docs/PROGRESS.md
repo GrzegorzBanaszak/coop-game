@@ -1,5 +1,11 @@
 # Stan projektu
 
+## 2026-12-29 — M2.6 · odbiór techniczny
+
+M2CaptureTests i TrainingHud sprawdzają celowanie i wymianę urządzenia Xbox na PlayStation w P2. Edit Mode 18/18, Play Mode 41/41, 128 pomiarów obejmujących 1–4 graczy. Build build_9231aa5a2b6f w Builds/M2/Windows/CoopGame.exe uruchomiono na D3D12 i D3D11. Oba starty zakończyły się kodem 0. D3D12 raportuje dwa zasoby po 4096 B przy zamknięciu. Edytor po regresji zgłaszał 0 błędów i ostrzeżeń. [Raport, logi i checklista](M2_RESULTS.md).
+
+Następny krok to odbiór M2.6 na czterech fizycznych padach, ocena swobodnej walki i decyzja właściciela. Prace kończą się na M2.
+
 ## 2026-12-29 — M2.5
 
 GuardAttack, Prototype, BalanceTrials, CombatTests i TwinStickTests. Wybrano 0,70 s zapowiedzi, 0,12 s kontaktu i 1,08 s przerwy po porównaniu 128 scenariuszy. Regresja 58/58. [Raport](M2_RESULTS.md). Kolejna próba M2.6.
