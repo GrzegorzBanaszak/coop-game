@@ -1,5 +1,11 @@
 # Stan projektu
 
+## 2026-12-29 — M1.4 · Walka strażnika
+
+TrainingCombat rozstrzyga ciosy w jednym kroku fizyki. GuardAttack wybiera najbliższego żyjącego gracza i sprawdza promień w chwili uderzenia. Health należy do instancji. Ponowienie przywraca HP, starty i czasy ataków, a skład zostaje.
+
+Zaliczono 6 przypadków HealthTests w Edit Mode i 5 scenariuszy CombatTests w Play Mode. Zwycięstwo solo i w czwórkę sprawdzono przy ustawionych pozycjach startowych do ataku. Próba trzech graczy objęła unik i restart z wymuszonym zakończeniem rund. Pauza przez 2 s zachowała zapowiedź. Porażka i ostatni cios obu stron mają pokrycie w testach. Następny punkt to M1.5.
+
 ## 2026-12-29 — M1.3 · Kamera i HUD
 
 TrainingFrame i TrainingHud na Main Camera utrzymują salę oraz dolny pas o wysokości 32 px w skali bazowej. Znaczniki P1–P4 rozchodzą się przy nałożeniu i ustępują miejsca strażnikowi. CameraTests w Play Mode zaliczony dla czterech narożników, wspólnego środka i zapowiedzi przy dolnej prawej ścianie. Rendery 480 × 270 i 1920 × 1080 dały skalę 1× i 4×, zapas nad HUD-em 7 i 28 px. Zrzut z czterema symulowanymi padami w Logs/M1-team.png. Przy nieparzystym podglądzie edytor wyświetla komunikat Pixel Perfect Camera. Następny punkt odbioru to M1.4.
