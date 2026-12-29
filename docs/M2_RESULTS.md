@@ -15,3 +15,7 @@ Edit Mode + Play Mode 43/43, kompilacja PASS, konsola 0 błędów i ostrzeżeń.
 ## M2.B — PASS
 
 Play Mode 9/9 w pierwszym imporcie SkillTests, pełna regresja po dodaniu przypadku granicznego 53/53 w Edit Mode + Play Mode. Pipeline `71cfd31bc61e4285863d099daa062a3f`. Konsola 0 błędów i ostrzeżeń. Cztery niezależne podglądy, wyczerpanie zasobu, niewłaściwy punkt, próby na granicy, rezygnacja, pauza, dwa utracone pady, restart i cztery typy efektów. Definicje w TrainingCombat, osobne zegary i ładunki każdego gracza. Brak regeneracji do restartu.
+
+## M2.4 — PASS techniczny · PENDING HUMAN VALIDATION
+
+Regresja pierwotna FAIL 57/58. Przy 480 × 270 górny znacznik przekraczał granicę o 3 px, następnie spód obrysu strażnika przy ścianie wchodził na HUD o 1 px. Dopasowanie wysokości znacznika i obniżenie kamery o 1/16 pola przywróciło test CameraTests. Po rozdzieleniu etykiet wspólnego celu i zwiększeniu czcionki slotów do 7 px pełna seria PASS 58/58 (`aa44ed610dd14a508b07003b66d2e951`). Zapisano zestawy `Builds/M2/Frames/{480x270,1920x1080}-{preview,guard,strike,recovery,corners}.png`. Wirtualne DualShock i XInput. Cztery cele na sobie, po dwa pociski i osłony, kontakt, przerwa, narożniki. Zweryfikowano rozróżnienie rodzin przycisków i odczyt na statycznych kadrach. Ocena komfortu w ruchu czeka na sprzęt.

@@ -1,5 +1,7 @@
 # Stan projektu
 
+# Stan projektu
+
 ## 2026-12-29 — M2.B
 
 GuardAttack, GuardDecisionTests i TrainingCombat w M2.3 uzyskały 43/43. M2.B obejmuje SkillDefinition, SkillState, Novice, TrainingCombat, Health, TwinStickTests i SkillTests. Regresja 53/53. [Raport](M2_RESULTS.md).

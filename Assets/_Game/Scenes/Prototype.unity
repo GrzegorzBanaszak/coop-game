@@ -1568,7 +1568,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -1, z: -10}
+  m_LocalPosition: {x: 0, y: -1.0625, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4976,14 +4976,56 @@ MonoBehaviour:
   guardAttack:
     speed: 2
     stoppingDistance: 1.5
+    targetSwitchMargin: 0.25
     radius: 2
     warningDuration: 1
     recoveryDuration: 1.2
     damage: 1
+    activeDuration: 0.12
   playerHealth: 5
   reach: 1.5
   cooldown: 0.45
   damage: 1
+  windup: 0.06
+  activeDuration: 0.1
+  loadout:
+  - Enabled: 1
+    Type: 1
+    Power: 2
+    Cost: 0
+    Range: 8
+    Radius: 0.4
+    Preparation: 0.08
+    Cooldown: 1.4
+    Speed: 8
+  - Enabled: 1
+    Type: 2
+    Power: 3
+    Cost: 1
+    Range: 5
+    Radius: 1.5
+    Preparation: 0.2
+    Cooldown: 2
+    Speed: 8
+  - Enabled: 1
+    Type: 0
+    Power: 2
+    Cost: 0
+    Range: 2
+    Radius: 0
+    Preparation: 0.1
+    Cooldown: 1.2
+    Speed: 8
+  - Enabled: 1
+    Type: 3
+    Power: 1
+    Cost: 0
+    Range: 0
+    Radius: 0
+    Preparation: 0.15
+    Cooldown: 4
+    Speed: 8
+  startingCharges: 3
 --- !u!114 &1603924991
 MonoBehaviour:
   m_ObjectHideFlags: 0

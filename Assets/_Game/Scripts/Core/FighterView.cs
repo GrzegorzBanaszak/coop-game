@@ -15,10 +15,12 @@ namespace Coop
         private float flash;
         private float swing;
         private Color tint;
+        private GameSession session;
 
         private void Awake()
         {
             group = GetComponent<SortingGroup>();
+            session = FindAnyObjectByType<GameSession>();
             novice = GetComponent<Novice>();
             health = GetComponent<Health>();
             health.Damaged += Flash;
@@ -43,8 +45,11 @@ namespace Coop
 
         private void LateUpdate()
         {
-            flash = Mathf.Max(0, flash - Time.deltaTime);
-            swing = Mathf.Max(0, swing - Time.deltaTime);
+            if (!session || !session.Paused)
+            {
+                flash = Mathf.Max(0, flash - Time.deltaTime);
+                swing = Mathf.Max(0, swing - Time.deltaTime);
+            }
             group.sortingOrder = 200 - Mathf.RoundToInt(transform.position.y * 16);
             body.color = flash > 0 ? Color.white : health.Current == 0 ? Color.gray : tint;
             if (!novice)
@@ -54,7 +59,7 @@ namespace Coop
             Vector2 aim = swing > 0 ? swingDirection : novice.Facing;
             sword.transform.localPosition = Vector2.up * 0.45f + aim * (swing > 0 ? 0.9f : 0.54f);
             sword.transform.up = aim;
-            sword.color = swing > 0 ? Color.yellow : Color.white;
+            sword.color = swing > 0 ? Color.yellow : novice.Guarding ? Color.cyan : Color.white;
         }
     }
 }

@@ -58,7 +58,7 @@ namespace Coop
             if (cooldowns[slot] > 0)
                 return "CD";
             if (skill.Cost > Charges)
-                return "0 ?";
+                return "0";
             if (skill.Type == SkillType.Projectile && Flying)
                 return "LOT";
             if (Casting || (Targeting && Selected != slot))
