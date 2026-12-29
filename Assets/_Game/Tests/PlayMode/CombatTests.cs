@@ -149,26 +149,26 @@ namespace Coop.Tests
         {
             var pad = Join();
             yield return null;
-            PressAndRelease(pad.buttonSouth);
-            yield return null;
+            // Disable automatic ticks before Ready so a slow frame cannot advance the guard.
             var session = party.GetComponent<GameSession>();
-            // Advance the fight manually to put both blows on exactly the same tick.
             session.enabled = false;
+            session.Ready();
+            yield return new WaitForFixedUpdate();
             var combat = session.Combat;
             var player = party.Players[0];
             int swings = 0;
             combat.Swung += _ => swings++;
-            combat.Guard.position = player.transform.position + Vector3.up;
             PressAndRelease(pad.buttonWest);
             yield return null;
+            combat.Guard.position = player.transform.position + Vector3.up;
             combat.Tick(0.02f);
             Assert.AreEqual(1, swings);
             Assert.AreEqual(12, combat.GuardHealth.Current);
             Assert.IsTrue(combat.Warning);
 
-            combat.Guard.position = player.transform.position + Vector3.down;
             PressAndRelease(pad.buttonWest);
             yield return null;
+            combat.Guard.position = player.transform.position + Vector3.down;
             combat.Tick(0.1f);
             Assert.AreEqual(1, swings);
             Assert.AreEqual(12, combat.GuardHealth.Current);
@@ -177,6 +177,7 @@ namespace Coop.Tests
             combat.GuardHealth.TakeDamage(11);
             PressAndRelease(pad.buttonWest);
             yield return null;
+            combat.Guard.position = player.transform.position + Vector3.down;
             Assert.AreEqual(RoundPhase.Victory, combat.Tick(0.91f));
             Assert.AreEqual(0, health.Current);
             Assert.AreEqual(0, combat.GuardHealth.Current);

@@ -1,5 +1,11 @@
 # Stan projektu
 
+## 2026-12-29 — M2.0 · Weryfikacja M1
+
+Właściciel potwierdził ukończenie M1 i wybrał czas rzeczywisty z unikiem B. Cała czwórka odnajdywała postacie, widziała zapowiedź i zdążyła reagować. Pozostajemy przy tym tempie, bo umożliwiło reakcję całej grupie. Brak zgłoszonych trudności ze sterowaniem, kadrem i efektami. [Historyczna symulacja](M1_RESULTS.md) obejmowała 1–4 wirtualne pady. Osobno po porażce pozostaje ponowienie z tym samym składem i pełnym HP. Brak indywidualnej oceny konsekwencji przez graczy.
+
+Unity 6000.7.1f1, przed zmianami 21/22. MissCostsCooldownAndFinalBlowsResolveTogether zawiódł na zapowiedzi, osobno przeszedł, a po wcześniejszym zatrzymaniu automatycznych kroków zawiódł na wyniku. W CombatTests.cs ustawiono stan przed ręcznymi krokami po synchronizacji fizyki. Po poprawce kompilacja PASS, Edit Mode i Play Mode razem 22/22, konsola 0 błędów i ostrzeżeń. Zaktualizowano ROADMAP.md i M2_PLAN.md. Następny krok M2.1.
+
 ## 2026-12-29 — M1.5 · Oczekuje na graczy i akceptację
 
 [Wyniki i checklista](M1_RESULTS.md) obejmują Unity 6000.7.1f1, kod 3c66fa8, scenę Prototype, build Windows x64 `Builds/M1/CoopGame.exe`, Edit Mode 10/10, Play Mode 12/12 i końcową konsolę bez błędów ani ostrzeżeń. Poza edytorem sprawdzono lobby DX12 i DX11. Komunikaty o buforach przy zamykaniu odtworzyła również kontrolna SampleScene. Automatyczne zmiany ustawień renderowania z buildu wycofano. W Build Settings Prototype jest pierwsza.
