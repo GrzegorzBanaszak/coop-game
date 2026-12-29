@@ -3,25 +3,64 @@
   "name": "Elena",
   "role": "fantasy guild receptionist",
   "style": "visual novel character art, anime style",
-  "appearance": {
-    "hair": "long brown hair",
-    "eyes": "green eyes",
-    "outfit": "white blouse, brown leather corset, green cape",
-    "accessories": "golden guild emblem"
+  "identity": {
+    "ageGroup": "adult woman",
+    "hairColor": "chestnut brown",
+    "hairStyle": "long wavy hair, parted bangs",
+    "eyeColor": "emerald green",
+    "face": "soft oval face",
+    "features": ["gentle facial features", "thin brown eyebrows"]
+  },
+  "palette": ["#503021", "#176347", "#F8F1E9", "#DDA642"],
+  "outfits": {
+    "guild_uniform": {
+      "items": ["white blouse", "brown leather corset", "dark green cape"],
+      "equipment": ["golden diamond-shaped guild brooch"]
+    }
+  },
+  "references": {
+    "master": "v1",
+    "additional": [],
+    "versions": {
+      "v1": {
+        "file": "Elena/References/master.png",
+        "sha256": "8721abd00cfc58f3b48e60efe2f59ac61387e92ba97911f8b3c86113d8182ef7",
+        "origin": "M0.AI.1 run 8fb39a69f76949d3ba037e7036f34d25, user-supplied master.png",
+        "approved": true
+      }
+    }
+  },
+  "masks": {
+    "v1": {
+      "size": [1024, 1536],
+      "face": [[329,241,703,548]],
+      "eyes": [[342,305,465,397],[552,305,688,399]],
+      "eyebrows": [[344,250,469,305],[543,253,684,311]],
+      "mouth": [[432,441,585,522]]
+    }
   },
   "expressions": {
     "neutral": "gentle smile",
-    "happy": "happy smile",
-    "angry": "angry",
-    "sad": "sad",
+    "happy": "happy smile, open mouth, joyful expression, smiling eyes",
+    "angry": "angry, glaring, furrowed eyebrows, frown, closed mouth",
+    "sad": "sad, teary eyes, tears, downturned mouth, raised inner eyebrows",
+    "scared": "frightened, wide eyes",
+    "suspicious": "suspicious, narrowed eyes",
+    "laughing": "laughing, closed eyes, open mouth",
+    "blink": "eyes closed",
+    "talking": "talking, parted lips",
     "surprised": "surprised",
     "embarrassed": "embarrassed"
   },
   "generation": {
     "width": 1024,
     "height": 1536,
-    "steps": 28,
-    "cfg": 4,
+    "steps": 30,
+    "cfg": 4.5,
+    "sampler": "er_sde",
+    "scheduler": "simple",
+    "referenceGuidance": 4.5,
+    "referenceMegapixels": 1.0,
     "seed": 42
   }
 }

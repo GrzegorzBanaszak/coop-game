@@ -23,21 +23,12 @@ def definition(folder, name):
     return read(named(folder, name).with_suffix(".json"))
 
 
-def prepare(preset, character, expression, overrides):
+def prepare(preset, overrides):
     spec = definition(COMFY / "Presets", preset)
     path = named(COMFY / "Workflows", spec["workflow"])
     graph = read(path.with_suffix(".json"))
     mapping = read(path.with_suffix(".map.json"))
     values = spec["parameters"].copy()
-    if character:
-        person = definition(AI / "Characters", character)
-        if person["id"] != character:
-            raise ValueError("Character id mismatch")
-        context = {**person["appearance"], "role": person["role"], "style": person["style"],
-                   "expression": person["expressions"][expression]}
-        template = definition(COMFY / "Prompts", spec["prompt"])
-        values.update(person["generation"])
-        values.update({k: v.format(**context) for k, v in template.items()})
     values.update(overrides)
     for key, (node, kind, field) in mapping.items():
         target = graph[node]
@@ -56,7 +47,7 @@ def options(rule):
     return rule[1].get("options") if len(rule) > 1 else None
 
 
-def validate(graph, info):
+def validate(graph, info, pending_images=()):
     if "nodes" in graph:
         raise ValueError("Export the API graph, not editor JSON")
     outputs = []
@@ -82,6 +73,8 @@ def validate(graph, info):
                 continue
             choices = options(rule)
             limits = rule[1] if len(rule) > 1 else {}
+            if kind == "LoadImage" and field == "image" and value in pending_images:
+                continue
             if choices is not None:
                 if value not in choices:
                     raise ValueError(f"{label}: unavailable {value}")

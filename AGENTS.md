@@ -85,6 +85,10 @@ Najpierw skonfiguruj tylko akcje Join, Move, Attack oraz Pause. Pozostałe dodaw
 
 Do portretów VN, emocji, ilustracji, koncepcji i teł używaj lokalnego CLI według [COMFYUI.md](docs/COMFYUI.md). Przed generacją sprawdź status, models, queue i validate. Przestrzegaj limitu obrazów, nie zamieniaj modeli po cichu i nie wystawiaj serwera poza loopback. Zachowuj wyniki w AI/Generated. Dopiero po akceptacji i kontroli licencji użyj promote oraz zaktualizuj rejestr. PixelLab pozostaje narzędziem do pixel artu, sprite’ów, animacji, wrogów i kafli.
 
+### Stałość postaci (M0.AI.2)
+
+Istniejące postacie generuj wyłącznie z zatwierdzoną referencją według [CHARACTER_CONSISTENCY.md](docs/CHARACTER_CONSISTENCY.md). Nie zmieniaj automatycznie wyglądu ani nie nadpisuj Master Reference. Dla mimiki preferuj maski i inpainting, dla scen adapter referencyjny. Każdy wariant zaczynaj od wzorca. Zachowuj definicje, wersje, sumy kontrolne i metadane. Nie importuj do Unity niezatwierdzonych wyników. Ocenę wizualną oddzielaj od testów technicznych.
+
 ### Pipeline generowania assetów
 
 1. Ustal opis i parametry grafiki na podstawie kierunku artystycznego.

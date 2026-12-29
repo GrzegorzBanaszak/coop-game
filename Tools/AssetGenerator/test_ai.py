@@ -12,7 +12,7 @@ import workflow
 
 class Tests(unittest.IsolatedAsyncioTestCase):
     def setUp(self):
-        self.graph = workflow.prepare("turbo", "elena", "happy", {"steps": 17})
+        self.graph = workflow.prepare("turbo", {"positive": "happy smile", "steps": 17})
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
@@ -28,11 +28,11 @@ class Tests(unittest.IsolatedAsyncioTestCase):
             reader.side_effect = [{"workflow": "test", "parameters": {}}, self.graph,
                                   {"steps": ["6", "WrongClass", "steps"]}]
             with self.assertRaises(ValueError):
-                workflow.prepare("test", None, None, {})
+                workflow.prepare("test", {})
 
     def test_unmapped(self):
         with self.assertRaises(ValueError):
-            workflow.prepare("base", None, None, {"unknown": 2})
+            workflow.prepare("base", {"unknown": 2})
 
     def test_schema(self):
         schema = {"SaveImage": {"output_node": True, "input": {"required": {

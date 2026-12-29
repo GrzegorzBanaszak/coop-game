@@ -1,5 +1,22 @@
 # Stan projektu
 
+## 2026-12-29 — M0.AI.2 · Spójność postaci
+
+Rozszerzono Tools/AssetGenerator, AI/Characters/elena.json, AI/ComfyUI, .gitignore, AGENTS.md, ROADMAP.md i COMFYUI.md. Dodano [instrukcję](CHARACTER_CONSISTENCY.md) i [README CLI](../Tools/AssetGenerator/README.md). Poza repozytorium zainstalowano oficjalny Anima Base v1.0, adapter V2 r64 i węzeł ArcAnima 0.2.0. SHA-256 obu pobranych wag zgodne z Hugging Face. Serwer udostępnił cztery węzły adaptera. Wzorzec v1 użytkownika pozostał bez zmian.
+
+**Technika.** 18/18 testów offline, 6/6 konfiguracji zwalidowanych i wygenerowanych sekwencyjnie w batch 1. Wszystkie PNG mają 1024 × 1536. Powtórnie zwalidowano zapisane plany sceny i ekspresji bez dodatkowej inferencji. Szczyt próbek zajętości całej karty wyniósł 11 450 MiB. Unity MCP nie zgłosiło błędów kompilacji ani konsoli. Nie modyfikowano Assets. Nie uruchamiano Play Mode, treningu ani dodatkowych ujęć. Sprawdzono strukturę połączeń grafu edytora, bez ręcznego otwierania UI. Alfa sprawdzona syntetycznie, master jest RGB.
+
+| Próba | Run | Czas [s] | Zmienione piksele poza maską |
+|---|---|---:|---:|
+| Gildia | d7ff827f661f44d6845765bb78f4ca78 | 70,709 | — |
+| Tawerna | ab1c17d035f244689c36678dc5e7d010 | 50,485 | — |
+| Las | 9f26834303a34e3192a53ec5957a245d | 50,504 | — |
+| Radość | 14ddd4b73ce542f6aa5931142da6db41 | 28,453 | 0 |
+| Złość | 758cf79e886043508bb26e28dd24d79a | 28,419 | 0 |
+| Smutek | 62dff1564a1f421f887c3253dacc1d6b | 28,419 | 0 |
+
+**Ocena wizualna.** Lokalna plansza AI/Generated/elena-compare-627735ff564e49a6902f163a5ba4273f.png. W scenach postać rozpoznawalna dzięki zielonym oczom, brązowym włosom z przedziałkiem, pelerynie i gorsetowi. Kontur i cieniowanie zbliżone. Różnią się kształt twarzy, proporcje sylwetki i wzór złotej broszki. W gildii jest lada i pergamin, w tawernie kubek i uśmiech, w lesie dynamiczny krok przypomina bieg, ujęcie jest bliższe frontalnemu. Wszystkie trzy emocje są czytelne, smutek ma wyraźne łzy. Mimika zachowuje pozę, ubiór i kadr. Wyniki oczekują na ocenę właściciela. Następne pozostaje M1.2.
+
 ## 2026-12-29 — M0.AI.1 · Lokalne ComfyUI
 
 Dodano Tools/AssetGenerator, AI/Characters i AI/ComfyUI, reguły ignorowania, COMFYUI.md oraz wpisy w AGENTS, ROADMAP i ARCHITECTURE. Python Portable zastąpił niedostępne w PATH Node/npm. Unity MCP nie zgłasza błędów kompilacji ani konsoli, PixelLab MCP odpowiedział bez generacji.

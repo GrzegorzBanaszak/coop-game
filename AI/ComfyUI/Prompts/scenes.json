@@ -1,0 +1,25 @@
+{
+  "style": "masterpiece, best quality, score_7, safe, solo, visual novel illustration, anime style, clean lineart, cel shading",
+  "scenes": {
+    "guild_reception": {
+      "pose": "sitting behind a wooden reception desk, holding a parchment",
+      "scene": "medieval adventurers guild interior, warm daylight, medium shot"
+    },
+    "tavern": {
+      "pose": "sitting at a wooden table, holding a ceramic cup",
+      "scene": "medieval tavern, warm candlelight, evening, medium shot"
+    },
+    "forest": {
+      "pose": "walking, three-quarter view, wind moving hair",
+      "scene": "green fantasy forest, soft sunlight, wide shot"
+    }
+  },
+  "views": {
+    "front": "front view",
+    "three_quarter": "three-quarter view",
+    "side": "profile view",
+    "back": "from behind, back view",
+    "full_body": "standing, full body, feet visible",
+    "face": "face close-up"
+  }
+}

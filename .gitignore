@@ -49,6 +49,9 @@ Thumbs.db
 /Tools/AssetGenerator/config.local.json
 /AI/Generated/
 /AI/References/
+/AI/Characters/*/References/
+/AI/Training/
+/Tools/AssetGenerator/.venv/
 /AI/Models/
 /AI/ComfyUI/temp/
 /AI/ComfyUI/output/

@@ -11,7 +11,8 @@ Wyniki kolejnych prób i ograniczenia zapisujemy w [dzienniku prac](PROGRESS.md)
 - [x] M0.4 — zapisać osobną scenę Prototype i otworzyć ją ponownie. Potwierdzić zachowanie Grid Rectangle i kamery ortograficznej skierowanej na XY.
 - [x] M0.5 — sprawdzić kompilację i konsolę po wejściu i wyjściu z Play Mode.
 
-- [x] M0.AI.1 — [lokalne CLI ComfyUI](COMFYUI.md) i pojedynczy test portretu na Anima Turbo. Wariant baseV10 niedostępny.
+- [x] M0.AI.1 — [lokalne CLI ComfyUI](COMFYUI.md) i pojedynczy test portretu na Anima Turbo.
+- [x] M0.AI.2 — [spójność postaci](CHARACTER_CONSISTENCY.md), wersjonowane referencje, adapter V2, maskowana mimika i porównanie sześciu prób Eleny. Akceptacja grafik pozostaje ręczna.
 
 ## M1 — prototyp lokalnej rozgrywki
 

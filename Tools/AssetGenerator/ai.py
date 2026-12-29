@@ -5,6 +5,7 @@ import json
 import shutil
 import sys
 import uuid
+from time import monotonic
 from pathlib import Path
 
 import aiohttp
@@ -13,6 +14,8 @@ from PIL import Image
 # Portable Python isolates sys.path via python._pth.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from workflow import COMFY, ROOT, RUNS, named, options, prepare, read, validate
+from character import character, digest, register
+from consistency import plan, replay, submit
 
 
 def save(path, data):
@@ -54,11 +57,27 @@ class Client:
         data = await self.request("queue")
         return {key: [item[1] for item in data[key]] for key in ("queue_running", "queue_pending")}
 
-    async def run(self, graph, version, seconds):
+    async def upload(self, filename, data):
+        form = aiohttp.FormData()
+        form.add_field("image", data, filename=filename, content_type="image/png")
+        response = await self.request("upload/image", "POST", data=form)
+        if response["name"] != filename or response["subfolder"]:
+            raise ValueError("Unexpected upload name")
+        actual = await self.request("view", params={"filename": filename, "type": "input"})
+        if digest(actual) != digest(data):
+            raise ValueError("Uploaded input mismatch")
+
+    async def run(self, graph, version, seconds, job=None):
         run = uuid.uuid4().hex
         folder = RUNS / run
         folder.mkdir(parents=True)
         save(folder / "graph.json", graph)
+        if job:
+            job.meta["graphHash"] = digest((folder / "graph.json").read_bytes())
+            save(folder / "plan.json", job.meta)
+            if job.mask:
+                (folder / "mask.png").write_bytes(job.mask)
+        start = monotonic()
         result = await self.request("prompt", "POST", json={"prompt": graph, "client_id": run})
         pid = result["prompt_id"]
         meta = dict(run=run, prompt_id=pid, version=version)
@@ -78,6 +97,9 @@ class Client:
                 image, = [i for out in record["outputs"].values()
                           for i in out.get("images", []) if i["type"] == "output"]
                 data = await self.request("view", params={k: image[k] for k in ("filename", "type", "subfolder")})
+                if job:
+                    data = job.finalize(data)
+                    meta.update(job.meta, generationTime=round(monotonic()-start, 3), outputHash=digest(data))
                 meta.update(size=check_png(data), output=image)
                 with (folder / "image.png").open("xb") as file:
                     file.write(data)
@@ -88,6 +110,15 @@ class Client:
 
 
 async def execute(args):
+    if args.dry_run and args.command in ("promote", "register", "sheet", "compare"):
+        raise ValueError("Dry run applies to generation only")
+    if args.command == "register":
+        return register(args)
+    if args.command == "character":
+        return character(args.character)["references"]
+    if args.command in ("report", "compare", "sheet"):
+        from review import review
+        return review(args)
     if args.command == "workflows":
         return {d: [p.stem for p in (COMFY / d).glob("*.json") if not p.name.endswith(".map.json")]
                 for d in ("Presets", "Workflows")}
@@ -115,28 +146,53 @@ async def execute(args):
                                         ("VAELoader", "vae_name"), ("LoraLoader", "lora_name"),
                                         ("CheckpointLoaderSimple", "ckpt_name"), ("UpscaleModelLoader", "model_name")]
                     if kind in info}
+        seconds = args.timeout if args.timeout is not None else int(cfg["timeout"])
+        if seconds < 1:
+            raise ValueError("Timeout must be positive")
+        dry = args.dry_run or args.command == "validate" or args.limit == 0
         if args.run:
             if args.command not in ("validate", "generate") or args.character or args.params or args.preset:
                 raise ValueError("Use --run alone with validate or generate")
-            graph = read(named(RUNS, args.run) / "graph.json")
+            folder = named(RUNS, args.run)
+            if (folder / "plan.json").exists():
+                return await submit(api, replay(folder), info, version, seconds, dry)
+            graph = read(folder / "graph.json")
+        elif args.character or args.command in ("portrait", "expression", "scene", "view"):
+            if not args.character or args.preset:
+                raise ValueError("Character jobs require --character and use dedicated presets")
+            return await submit(api, plan(args), info, version, seconds, dry)
         else:
-            if args.command == "portrait" and not args.character:
-                raise ValueError("Missing --character")
-            graph = prepare(args.preset or cfg["preset"], args.character, args.expression,
-                            read(args.params) if args.params else {})
+            graph = prepare(args.preset or cfg["preset"], read(args.params) if args.params else {})
+        if any(node["class_type"] in ("AnimaRefAdapter", "SetLatentNoiseMask") for node in graph.values()):
+            raise ValueError("Reference workflows require --character or a complete replay plan")
         validate(graph, info)
-        if args.command == "validate":
+        if dry:
             return {"valid": True, "nodes": len(graph)}
-        return await api.run(graph, version, int(cfg["timeout"]))
+        return await api.run(graph, version, seconds)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices="status models workflows queue validate portrait generate promote".split())
+    parser.add_argument("command", choices=("status models workflows queue validate portrait generate promote "
+                                           "register character expression scene view sheet compare report").split())
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--preset")
     parser.add_argument("--character")
-    parser.add_argument("--expression", default="neutral")
+    parser.add_argument("--expression", "--emotion", default="neutral")
+    parser.add_argument("--scene")
+    parser.add_argument("--pose")
+    parser.add_argument("--view")
+    parser.add_argument("--outfit")
+    parser.add_argument("--region", choices="eyes eyebrows face mouth".split(), default="face")
+    parser.add_argument("--mask", type=Path)
+    parser.add_argument("--require-alpha", action="store_true")
+    parser.add_argument("--source", type=Path)
+    parser.add_argument("--version")
+    parser.add_argument("--origin")
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--limit", type=int, choices=[0, 1], default=1)
+    parser.add_argument("--timeout", type=int)
+    parser.add_argument("--runs", nargs="+")
     parser.add_argument("--params", type=Path)
     parser.add_argument("--run")
     parser.add_argument("--category", choices="Portraits Illustrations Backgrounds Loading Concept".split())
