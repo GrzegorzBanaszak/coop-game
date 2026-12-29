@@ -1,5 +1,11 @@
 # Stan projektu
 
+## 2026-12-29 — M2.B
+
+GuardAttack, GuardDecisionTests i TrainingCombat w M2.3 uzyskały 43/43. M2.B obejmuje SkillDefinition, SkillState, Novice, TrainingCombat, Health, TwinStickTests i SkillTests. Regresja 53/53. [Raport](M2_RESULTS.md).
+
+# Stan projektu
+
 ## 2026-12-29 — M2.A
 
 Training.inputactions, Novice, TrainingCombat, GuardAttack, FighterView, LocalParty i TrainingHud obsługują celowanie, osłonę i nowy układ. CombatTests, PlayerTests i TwinStickTests po migracji 35/35 PASS. [Wyniki M2](M2_RESULTS.md). Kolejny krok M2.3.

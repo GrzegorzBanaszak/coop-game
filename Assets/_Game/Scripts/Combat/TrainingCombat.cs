@@ -20,6 +20,10 @@ namespace Coop
         [SerializeField, Min(0)] private float windup = 0.06f;
         [SerializeField, Min(0.01f)] private float activeDuration = 0.1f;
 
+        [SerializeField] private SkillDefinition[] loadout = SkillDefinition.TrainingSet();
+        [SerializeField, Min(0)] private int startingCharges = 3;
+        public SkillDefinition[] Loadout => loadout;
+
         private struct Swing
         {
             public float Remaining;
@@ -32,6 +36,16 @@ namespace Coop
         private readonly List<Health> targets = new(4);
         private readonly Swing[] swings = new Swing[4];
         private RoundPhase phase;
+        private GameSession session;
+
+        private void Awake()
+        {
+            session = GetComponent<GameSession>();
+            if (loadout == null || loadout.Length == 0)
+                loadout = SkillDefinition.TrainingSet();
+            else if (loadout.Length != 4)
+                Array.Resize(ref loadout, 4);
+        }
 
         public Transform Guard => guard;
         public Health GuardHealth => guard.GetComponent<Health>();
@@ -71,13 +85,14 @@ namespace Coop
             {
                 targets[i].ResetHealth(playerHealth);
                 swings[i] = default;
+                roster[i].Skills.Reset(loadout, startingCharges);
                 roster[i].ClearRequests();
             }
         }
 
         public RoundPhase Tick(float deltaTime)
         {
-            if (phase != RoundPhase.Fighting || deltaTime <= 0)
+            if (phase != RoundPhase.Fighting || deltaTime <= 0 || session.Paused)
                 return phase;
 
             Health enemy = GuardHealth;
@@ -87,8 +102,11 @@ namespace Coop
                 var player = roster[i];
                 ref Swing swing = ref swings[i];
                 swing.Remaining = Mathf.Max(0, swing.Remaining - deltaTime);
-                player.ResolveDefense(swing.Remaining > period - windup - activeDuration);
-                bool requested = player.ConsumeAttack();
+                var skills = player.Skills;
+                bool casting = skills.Casting;
+                if (targets[i].Current > 0)
+                    skills.Advance(deltaTime, targets[i], enemy);
+                bool requested = player.ResolveActions(casting || swing.Remaining > period - windup - activeDuration, deltaTime);
                 if (targets[i].Current == 0)
                     continue;
 
@@ -123,7 +141,11 @@ namespace Coop
             guardAttack.Tick(guard, targets, deltaTime);
             phase = ResolvePhase(enemy.Current, targets.Exists(target => target.Current > 0));
             if (phase != RoundPhase.Fighting)
+            {
                 guardAttack.Reset();
+                foreach (var player in roster)
+                    player.Skills.Stop();
+            }
             return phase;
         }
 

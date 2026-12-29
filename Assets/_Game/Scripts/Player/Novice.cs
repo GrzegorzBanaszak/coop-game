@@ -17,7 +17,13 @@ namespace Coop
         [SerializeField, Range(0, 1)] private float guardReduction = .7f;
         [SerializeField, Range(0, 1)] private float guardSpeed = .5f;
 
+        [SerializeField, Min(.01f)] private float cursorSpeed = 7f;
         private GameSession session;
+        private readonly InputAction[] skillButtons = new InputAction[4];
+        private InputAction cancel;
+        private int pendingSlot = -1;
+        private bool cancelPending;
+        public SkillState Skills { get; } = new();
         private Rigidbody2D body;
         private Health health;
         private InputAction move, aim, attack, dodge, guard;
@@ -30,6 +36,8 @@ namespace Coop
         public Vector2 Facing { get; private set; }
         public bool Dodging => dodgeRemaining > 0;
         public bool Guarding { get; private set; }
+        public bool Alive => health.Current > 0;
+        public float DodgeCooldown => cooldownRemaining;
         public float GuardAngle => guardAngle;
 
         internal void Initialize(GameSession owner, Vector2 spawn)
@@ -44,6 +52,14 @@ namespace Coop
             guard = map["Guard"];
             attack = map["PrimaryAttack"];
             dodge = map["Dodge"];
+            cancel = map["CancelTargeting"];
+            cancel.performed += OnCancel;
+            for (int i = 0; i < skillButtons.Length; i++)
+            {
+                skillButtons[i] = map[$"SkillSlot{i + 1}"];
+                skillButtons[i].performed += OnSkill;
+            }
+            health.Defeated += OnDefeat;
             attack.performed += OnAttack;
             dodge.performed += OnDodge;
             ResetPosition(spawn);
@@ -103,12 +119,22 @@ namespace Coop
             }
 
             var movement = Movement;
-            UpdateFacing(movement);
+            if (!Skills.Targeting)
+                UpdateFacing(movement);
+            else if (movement != Vector2.zero)
+                lastMove = movement.normalized;
             body.linearVelocity = movement * speed * (Guarding ? guardSpeed : 1f);
         }
 
         private void OnDestroy()
         {
+            if (health)
+                health.Defeated -= OnDefeat;
+            if (cancel != null)
+                cancel.performed -= OnCancel;
+            foreach (var button in skillButtons)
+                if (button != null)
+                    button.performed -= OnSkill;
             if (attack != null)
                 attack.performed -= OnAttack;
             if (dodge != null)
@@ -121,7 +147,69 @@ namespace Coop
         private void OnDodge(InputAction.CallbackContext context) =>
             dodgePending = CanAct && cooldownRemaining < .00001f;
 
-        internal void ResolveDefense(bool busy)
+        private void OnDefeat()
+        {
+            Skills.Stop();
+            Guarding = false;
+            dodgeRemaining = 0;
+            ClearRequests();
+        }
+
+        private void OnSkill(InputAction.CallbackContext context)
+        {
+            if (!CanAct || Skills.Casting || Skills.Targeting)
+                return;
+            int slot = System.Array.IndexOf(skillButtons, context.action);
+            if (pendingSlot < 0 || slot < pendingSlot)
+                pendingSlot = slot;
+        }
+
+        private void OnCancel(InputAction.CallbackContext context) => cancelPending = CanAct;
+
+        internal bool ResolveActions(bool busy, float dt)
+        {
+            bool confirm = ConsumeAttack();
+            bool cancelTarget = cancelPending;
+            int slot = pendingSlot;
+            attackPending = cancelPending = false;
+            pendingSlot = -1;
+            bool wasTargeting = Skills.Targeting;
+            if (wasTargeting)
+            {
+                if (cancelTarget)
+                {
+                    ClearRequests();
+                    Skills.Cancel();
+                    return false;
+                }
+                Skills.MoveTarget(transform.position, ReadStick(aim, aimDeadZone), cursorSpeed * dt);
+            }
+
+            ResolveDefense(busy);
+            if (!CanAct || Guarding)
+            {
+                Skills.Cancel();
+                return false;
+            }
+            if (busy)
+                return false;
+
+            if (wasTargeting)
+            {
+                if (confirm)
+                    Skills.Confirm(transform.position, Facing);
+                return false;
+            }
+
+            if (slot >= 0)
+            {
+                Skills.Select(slot, transform.position, Facing);
+                return false;
+            }
+            return confirm;
+        }
+
+        private void ResolveDefense(bool busy)
         {
             bool requested = dodgePending;
             dodgePending = false;
@@ -129,7 +217,8 @@ namespace Coop
             if (!CanAct)
                 return;
 
-            UpdateFacing(Movement);
+            if (!Skills.Targeting)
+                UpdateFacing(Movement);
             if (busy)
                 return;
 
@@ -154,14 +243,15 @@ namespace Coop
 
         internal void ClearRequests()
         {
-            dodgePending = attackPending = false;
+            dodgePending = attackPending = cancelPending = false;
+            pendingSlot = -1;
         }
 
-        private void OnAttack(InputAction.CallbackContext context) => attackPending = CanAct;
+        private void OnAttack(InputAction.CallbackContext context) => attackPending = CanAct && !Skills.Casting;
 
         public bool ConsumeAttack()
         {
-            bool requested = attackPending && CanAct && !Guarding;
+            bool requested = attackPending && CanAct;
             attackPending = false;
             return requested;
         }

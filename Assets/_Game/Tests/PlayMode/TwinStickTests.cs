@@ -248,7 +248,7 @@ namespace Coop.Tests
         }
 
         [UnityTest]
-        public IEnumerator ReservedButtonsAreBoundAndDoNotTriggerCombatOrLeave()
+        public IEnumerator SkillButtonsAreBoundAndDoNotTriggerPrimaryDodgeOrLeave()
         {
             yield return StartRound();
             var map = player.GetComponent<PlayerInput>().currentActionMap;

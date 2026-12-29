@@ -11,3 +11,7 @@ Osłona działa na granicy ±60° włącznie i spowalnia o połowę. Zaokrąglam
 ## M2.3 — PASS
 
 Edit Mode + Play Mode 43/43, kompilacja PASS, konsola 0 błędów i ostrzeżeń. Pipeline `a5f6b41cd711497fbaebfdb1ad2e0815`. GuardDecisionTests sprawdza remis, zmianę celu, wymianę miejsc, utratę celu, późne wejście i powrót po pudle. Przy remisie decyduje kolejność dołączenia, zmiana celu wymaga przewagi ponad 0,25 pola. Środek koła i kierunek pozostają stałe od zapowiedzi do końca aktywności, również po utracie celu. Nowy wybór po przerwie. Obrażenia obejmują całe oznaczone koło o promieniu 2.
+
+## M2.B — PASS
+
+Play Mode 9/9 w pierwszym imporcie SkillTests, pełna regresja po dodaniu przypadku granicznego 53/53 w Edit Mode + Play Mode. Pipeline `71cfd31bc61e4285863d099daa062a3f`. Konsola 0 błędów i ostrzeżeń. Cztery niezależne podglądy, wyczerpanie zasobu, niewłaściwy punkt, próby na granicy, rezygnacja, pauza, dwa utracone pady, restart i cztery typy efektów. Definicje w TrainingCombat, osobne zegary i ładunki każdego gracza. Brak regeneracji do restartu.

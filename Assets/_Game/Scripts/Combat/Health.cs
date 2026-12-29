@@ -18,6 +18,12 @@ namespace Coop
             Current = Maximum;
         }
 
+        public void Heal(int amount)
+        {
+            if (Current > 0 && amount > 0)
+                Current = Mathf.Min(Maximum, Current + amount);
+        }
+
         public void TakeDamage(int amount)
         {
             if (Current == 0 || amount <= 0)
