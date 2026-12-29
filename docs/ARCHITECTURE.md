@@ -31,6 +31,10 @@ W Prototype warstwy Floor i Walls są wizualnymi Tilemapami. Cztery statyczne Bo
 
 Każda instancja bohatera ma własny stan wejścia i zdrowia. Definicje współdzielone można przechowywać w ScriptableObjects. Bieżące punkty zdrowia należą do instancji. Referencje przypisujemy w edytorze, a listę graczy aktualizujemy przy dołączeniu i opuszczeniu sesji. Utrata urządzenia wymaga osobnej obsługi zgodnie z [planem sterowania](CONTROLS.md).
 
+## Narzędzia poza grą
+
+Codex uruchamia [CLI ComfyUI](COMFYUI.md) z Tools/AssetGenerator. Definicje i grafy w AI są odseparowane od Unity. REST obsługuje kolejkę i pliki, WebSocket służy do diagnostyki. Tylko zatwierdzony PNG trafia do Assets przez promote. Gra odpowiada za prezentację, dialogi i UI bez zależności od serwera, modeli lub Pythona.
+
 ## Testy
 
 W `Assets/_Game/Tests/EditMode/` sprawdzamy obliczanie obrażeń, granice zdrowia i limit graczy. W `PlayMode/` sprawdzamy instancje prefabrykatów, izolację wejść, kolizje i kadr. Wynik sprzętowy zapisujemy osobno w [dzienniku](PROGRESS.md).

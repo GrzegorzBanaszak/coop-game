@@ -11,6 +11,8 @@ Wyniki kolejnych prób i ograniczenia zapisujemy w [dzienniku prac](PROGRESS.md)
 - [x] M0.4 — zapisać osobną scenę Prototype i otworzyć ją ponownie. Potwierdzić zachowanie Grid Rectangle i kamery ortograficznej skierowanej na XY.
 - [x] M0.5 — sprawdzić kompilację i konsolę po wejściu i wyjściu z Play Mode.
 
+- [x] M0.AI.1 — [lokalne CLI ComfyUI](COMFYUI.md) i pojedynczy test portretu na Anima Turbo. Wariant baseV10 niedostępny.
+
 ## M1 — prototyp lokalnej rozgrywki
 
 Obowiązują szczegółowe [próby odbiorowe MVP 0.1](MVP.md). Po M1.2 powtórzyć test ścian, narożników i ruchu wzdłuż krawędzi Nowicjuszem. W M1.4 sprawdzić także porażkę, wynik jednoczesnych trafień i restart z zachowaniem składu.

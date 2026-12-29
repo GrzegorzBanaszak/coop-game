@@ -81,6 +81,10 @@ Najpierw skonfiguruj tylko akcje Join, Move, Attack oraz Pause. Pozostałe dodaw
 - Oświetlenie 2D URP: pochodnie, magiczne światło i światło otoczenia, z zachowaniem czytelności postaci.
 - Na pierwszym etapie dopuszczalne są proste grafiki zastępcze, aby nie blokować programowania.
 
+### ComfyUI dla Codexa
+
+Do portretów VN, emocji, ilustracji, koncepcji i teł używaj lokalnego CLI według [COMFYUI.md](docs/COMFYUI.md). Przed generacją sprawdź status, models, queue i validate. Przestrzegaj limitu obrazów, nie zamieniaj modeli po cichu i nie wystawiaj serwera poza loopback. Zachowuj wyniki w AI/Generated. Dopiero po akceptacji i kontroli licencji użyj promote oraz zaktualizuj rejestr. PixelLab pozostaje narzędziem do pixel artu, sprite’ów, animacji, wrogów i kafli.
+
 ### Pipeline generowania assetów
 
 1. Ustal opis i parametry grafiki na podstawie kierunku artystycznego.

@@ -1,5 +1,11 @@
 # Stan projektu
 
+## 2026-12-29 — M0.AI.1 · Lokalne ComfyUI
+
+Dodano Tools/AssetGenerator, AI/Characters i AI/ComfyUI, reguły ignorowania, COMFYUI.md oraz wpisy w AGENTS, ROADMAP i ARCHITECTURE. Python Portable zastąpił niedostępne w PATH Node/npm. Unity MCP nie zgłasza błędów kompilacji ani konsoli, PixelLab MCP odpowiedział bez generacji.
+
+Sprawdzono system_stats, object_info, queue, prompt, history, view, upload/image (istniejący kafel do temp) i ws. Jeden portret Eleny na Anima Turbo, run `8fb39a69f76949d3ba037e7036f34d25`, prompt `6c250e1e-608e-4a70-9b44-0078e0f2e96c`. PNG 1024 × 1536 rozkodowany i zgodny bajtowo z odpowiedzią serwera. Graf zgodny z historią i ponownie zwalidowany bez drugiej generacji. Siedem testów offline zaliczonych poza izolacją. Wariant baseV10 odrzucony z powodu braku wag. Brak zapasu nad włosami, wynik lokalny bez akceptacji do gry. Nie zmieniano Assets ani zakresu M1. Następne pozostaje M1.2.
+
 ## 2026-12-29 — M1.1 · Sala treningowa
 
 W Unity 6000.7.1f1 zapisano i ponownie otwarto [Prototype](../Assets/_Game/Scenes/Prototype.unity). Dodano dwie Tilemapy, cztery BoxCollider2D i cztery punkty startowe. Trzy tymczasowe PNG i odpowiadające im Tile w Assets/_Game/Art/Tilesets opisuje [rejestr](ASSET_REGISTRY.md). Zachowano pliki .meta. Unity utworzyło też ProjectSettings/SceneTemplateSettings.json. Uzupełniono ARCHITECTURE.md i ROADMAP.md.

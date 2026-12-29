@@ -1,0 +1,62 @@
+{
+  "model": [
+    "1",
+    "UNETLoader",
+    "unet_name"
+  ],
+  "positive": [
+    "87",
+    "CLIPTextEncode",
+    "text"
+  ],
+  "negative": [
+    "89",
+    "CLIPTextEncode",
+    "text"
+  ],
+  "width": [
+    "91",
+    "EmptyLatentImage",
+    "width"
+  ],
+  "height": [
+    "91",
+    "EmptyLatentImage",
+    "height"
+  ],
+  "batch": [
+    "91",
+    "EmptyLatentImage",
+    "batch_size"
+  ],
+  "seed": [
+    "6",
+    "KSampler",
+    "seed"
+  ],
+  "steps": [
+    "6",
+    "KSampler",
+    "steps"
+  ],
+  "cfg": [
+    "6",
+    "KSampler",
+    "cfg"
+  ],
+  "sampler": [
+    "6",
+    "KSampler",
+    "sampler_name"
+  ],
+  "scheduler": [
+    "6",
+    "KSampler",
+    "scheduler"
+  ],
+  "denoise": [
+    "6",
+    "KSampler",
+    "denoise"
+  ]
+}

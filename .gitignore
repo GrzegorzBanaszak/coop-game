@@ -44,3 +44,21 @@ Thumbs.db
 *.pem
 *.ulf
 *.upmconfig.toml
+
+# Local AI tooling
+/Tools/AssetGenerator/config.local.json
+/AI/Generated/
+/AI/References/
+/AI/Models/
+/AI/ComfyUI/temp/
+/AI/ComfyUI/output/
+node_modules/
+__pycache__/
+.cache/
+*.safetensors
+*.ckpt
+*.gguf
+*.pt
+*.pth
+*.onnx
+/AI/**/*.bin

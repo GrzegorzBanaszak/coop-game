@@ -1,0 +1,4 @@
+{
+  "positive": "newest, masterpiece, best quality, score_7, 1girl, solo, adult woman, {role}, {hair}, {eyes}, {expression}, {outfit}, {accessories}, medieval fantasy clothing, upper body, waist up, centered composition, looking at viewer, relaxed pose, {style}, clean lineart, soft cel shading, detailed eyes, simple white background, space above head",
+  "negative": "worst quality, low quality, lowres, score_1, score_2, score_3, blurry, jpeg artifacts, bad anatomy, bad hands, extra fingers, deformed face, multiple characters, watermark, artist name, text, logo, complex background, photorealistic, 3d render, cropped head"
+}

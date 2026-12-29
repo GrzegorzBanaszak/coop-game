@@ -1,0 +1,7 @@
+{
+  "workflow": "anima",
+  "prompt": "portrait",
+  "parameters": {
+    "model": "anima-turbo-v1.2b.safetensors"
+  }
+}

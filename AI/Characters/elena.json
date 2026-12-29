@@ -1,0 +1,27 @@
+{
+  "id": "elena",
+  "name": "Elena",
+  "role": "fantasy guild receptionist",
+  "style": "visual novel character art, anime style",
+  "appearance": {
+    "hair": "long brown hair",
+    "eyes": "green eyes",
+    "outfit": "white blouse, brown leather corset, green cape",
+    "accessories": "golden guild emblem"
+  },
+  "expressions": {
+    "neutral": "gentle smile",
+    "happy": "happy smile",
+    "angry": "angry",
+    "sad": "sad",
+    "surprised": "surprised",
+    "embarrassed": "embarrassed"
+  },
+  "generation": {
+    "width": 1024,
+    "height": 1536,
+    "steps": 28,
+    "cfg": 4,
+    "seed": 42
+  }
+}
