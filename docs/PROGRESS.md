@@ -1,5 +1,11 @@
 # Stan projektu
 
+## 2026-12-29 — M1.5 · Oczekuje na graczy i akceptację
+
+[Wyniki i checklista](M1_RESULTS.md) obejmują Unity 6000.7.1f1, kod 3c66fa8, scenę Prototype, build Windows x64 `Builds/M1/CoopGame.exe`, Edit Mode 10/10, Play Mode 12/12 i końcową konsolę bez błędów ani ostrzeżeń. Poza edytorem sprawdzono lobby DX12 i DX11. Komunikaty o buforach przy zamykaniu odtworzyła również kontrolna SampleScene. Automatyczne zmiany ustawień renderowania z buildu wycofano. W Build Settings Prototype jest pierwsza.
+
+Symulacja objęła 1–4 graczy. Cztery osoby i fizyczne pady czekają na próbę. Do uzupełnienia w raporcie pozostają obserwacje P1–P4, rozłączenia, skutki porażki, rekomendacja tempa walki oraz decyzja właściciela. Następny krok to próba sprzętowa M1.5.
+
 ## 2026-12-29 — M1.4 · Walka strażnika
 
 TrainingCombat rozstrzyga ciosy w jednym kroku fizyki. GuardAttack wybiera najbliższego żyjącego gracza i sprawdza promień w chwili uderzenia. Health należy do instancji. Ponowienie przywraca HP, starty i czasy ataków, a skład zostaje.
