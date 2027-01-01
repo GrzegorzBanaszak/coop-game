@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.InputSystem.DualShock;
 using UnityEngine.InputSystem.XInput;
 
@@ -23,6 +23,7 @@ namespace Coop
 
         private readonly Rect[] markers = new Rect[4];
         private Camera view;
+        private PixelPerfectCamera pixelCamera;
         private GUIStyle label;
         private TrainingFrame frame;
 
@@ -31,19 +32,16 @@ namespace Coop
         private void Awake()
         {
             view = GetComponent<Camera>();
+            pixelCamera = GetComponent<PixelPerfectCamera>();
             useGUILayout = false;
         }
 
         public Rect Marker(int index) => markers[index];
 
-        // Subscribe after Pixel Perfect Camera has registered its zoom calculation.
-        private void Start() => RenderPipelineManager.beginCameraRendering += FitView;
-        private void OnDestroy() => RenderPipelineManager.beginCameraRendering -= FitView;
-
-        private void FitView(ScriptableRenderContext context, Camera camera)
+        private void LateUpdate()
         {
-            if (camera == view && isActiveAndEnabled && camera.aspect > 0)
-                TrainingFrame.Fit(camera);
+            if (view.pixelHeight > 0 && view.pixelWidth > 0)
+                TrainingFrame.Fit(view, pixelCamera);
         }
 
         // Keep the guard's face visible when it approaches from above.

@@ -10,7 +10,7 @@ Pokaż podłogę, fronty ścian i twarze. Prowadź krawędzie sal poziomo i pion
 |---|---|
 | Podłoga | Grid Rectangle, 16 × 16 px przy 16 PPU, czyli 1 × 1 jednostkę świata. |
 | Bohater | Klatka 32 × 32 px przy 16 PPU zajmuje 2 × 2 jednostki. Pivot i mała kolizja przy stopach. Początkowo cztery kierunki animacji lub grafika zastępcza. |
-| Kamera | Ortograficzna wprost na XY, Pixel Perfect, 480 × 270 px, skala 4× przy 1920 × 1080. |
+| Kamera | W Prototype kamera Pixel Perfect renderuje 960 × 540 px przy 32 PPU. Przy 1920 × 1080 każdy piksel postaci zajmuje 2 × 2 px, a piksel kafla 4 × 4 px. HUD używa siatki 480 × 270. |
 | Import | Przezroczysty PNG, Point, mipmapy wyłączone, bez stratnej kompresji. |
 
 ## Wspólny ekran

@@ -65,6 +65,37 @@ namespace Coop.Tests
     public class PlayerTests : PartyFixture
     {
         [UnityTest]
+        public IEnumerator WalkAndRunFollowVelocityInEightDirectionsWhileAiming()
+        {
+            var pad = Join();
+            yield return null;
+            var player = party.Players[0];
+            var body = player.transform.Find("Body").GetComponent<SpriteRenderer>();
+            var directions = new[] { Vector2.down, Vector2.right + Vector2.down, Vector2.right,
+                Vector2.right + Vector2.up, Vector2.up, Vector2.left + Vector2.up,
+                Vector2.left, Vector2.left + Vector2.down };
+
+            Set(pad.rightStick, Vector2.left);
+            for (int clip = 1; clip <= 2; clip++)
+            {
+                for (int i = 0; i < directions.Length; i++)
+                {
+                    Set(pad.leftStick, directions[i].normalized * (clip == 1 ? .6f : 1f));
+                    yield return null;
+                    yield return new WaitForFixedUpdate();
+                    yield return new WaitForEndOfFrame();
+                    Assert.AreEqual(Vector2.left, player.Facing);
+                    StringAssert.StartsWith($"Novice_{clip * 8 + i}_", body.sprite.name);
+                }
+            }
+            Set(pad.leftStick, Vector2.zero);
+            yield return null;
+            yield return new WaitForFixedUpdate();
+            yield return new WaitForEndOfFrame();
+            Assert.AreEqual("Novice_6_0", body.sprite.name);
+        }
+
+        [UnityTest]
         public IEnumerator AppearanceIsLocalToEachPadAndSlimePlaysDeath()
         {
             var first = Join();

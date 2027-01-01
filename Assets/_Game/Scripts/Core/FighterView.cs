@@ -102,11 +102,11 @@ namespace Coop
             if (swing > 0)
                 return sheet.Attack(swingDirection, session.Combat.SwingProgress(swing));
 
-            var facing = novice.Skills.Casting ? novice.Skills.CastDirection : novice.Facing;
-            float speed = movement.linearVelocity.magnitude;
+            Vector2 velocity = movement.linearVelocity;
+            float speed = velocity.magnitude;
             if (speed < .05f)
-                return sheet.Idle(facing);
-            return sheet.Cycle(novice.Dodging || speed >= 3.4f ? 2 : 1, facing, clock * 12);
+                return sheet.Idle(novice.Skills.Casting ? novice.Skills.CastDirection : novice.Facing);
+            return sheet.Cycle(novice.Dodging || speed >= 3.4f ? 2 : 1, velocity, clock * 12);
         }
 
         private Sprite SlimeFrame()

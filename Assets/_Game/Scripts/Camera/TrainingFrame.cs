@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 namespace Coop
 {
@@ -20,12 +21,22 @@ namespace Coop
             Height = camera.pixelHeight / Scale;
         }
 
-        // Pixel Perfect Camera bottoms out at 1x. Keep the whole room on smaller viewports too.
-        public static void Fit(Camera camera)
+        public static void Fit(Camera camera, PixelPerfectCamera pixelCamera)
         {
-            float minimum = Mathf.Max(270, 480 / camera.aspect) / (2 * PixelsPerUnit);
-            if (camera.orthographicSize < minimum)
-                camera.orthographicSize = minimum;
+            // Unity's pixel grid needs even dimensions and at least one full reference frame.
+            int width = camera.pixelWidth;
+            int height = camera.pixelHeight;
+            bool aligned = width % 2 == 0 && height % 2 == 0;
+            pixelCamera.enabled = aligned && width >= pixelCamera.refResolutionX &&
+                height >= pixelCamera.refResolutionY;
+            if (pixelCamera.enabled)
+                return;
+
+            float zoom = Mathf.Min((float)width / pixelCamera.refResolutionX,
+                (float)height / pixelCamera.refResolutionY);
+            if (zoom >= 1)
+                zoom = Mathf.Floor(zoom);
+            camera.orthographicSize = height / (2 * pixelCamera.assetsPPU * zoom);
         }
 
         public Vector2 Project(Vector3 feet)

@@ -1,5 +1,15 @@
 # Stan projektu
 
+## M3.A · Ostrość postaci i kierunek ruchu
+
+Unity 6000.7.1f1. Po kompilacji uruchomiono Edit Mode i Play Mode. Wynik 65/65, zero pominiętych testów, błędów i ostrzeżeń w konsoli. Kierunki sprawdzono na wirtualnym padzie.
+
+W Prototype kamera używa 32 PPU oraz 960 × 540. Kafle zachowują 16 PPU i pole widzenia sali. TrainingFrame i TrainingHud dopasowują kadr w oknach mniejszych od rozdzielczości odniesienia lub o nieparzystych wymiarach. Coop.Runtime korzysta z zainstalowanego modułu URP 2D. Przy 1920 × 1080 zmierzono 64 piksele ekranu na jednostkę świata. Przy 900 × 506 kamera pokazała salę i HUD przy około 30 pikselach na jednostkę. Przy takiej skali drobne elementy mogą tracić część pikseli.
+
+FighterView wybiera chód, bieg i unik według prędkości Rigidbody2D. Postój zachowuje kierunek celowania, a zamach kierunek rozpoczęcia ataku. W PlayerTests dodano próbę ośmiu kierunków chodu i biegu przy stałym celowaniu w lewo. CameraTests sprawdza zmianę rozmiaru okna i powrót do pełnej skali.
+
+Do sprawdzenia na padzie w Prototype użyj lewego drążka do ruchu i prawego do celowania w przeciwną stronę. Puść lewy drążek i wykonaj atak RT/R2. Oceń czytelność obu postaci również przy skosach i uniku.
+
 ## M3.A · Nowicjusz, Nowicjuszka i Slime w walce
 
 Unity 6000.7.1f1 skompilowało skrypty. Edit Mode i Play Mode przeszły łącznie 63/63 testy po korekcie HUD. Konsola wykazała 0 błędów i 0 ostrzeżeń.

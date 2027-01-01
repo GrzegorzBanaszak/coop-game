@@ -8,6 +8,35 @@ namespace Coop.Tests
     public sealed class CameraTests : PartyFixture
     {
         [UnityTest]
+        public IEnumerator SmallPreviewAndFullHdKeepTheRoomAndRestoreNativeSpritePixels()
+        {
+            var camera = Camera.main;
+            var original = camera.targetTexture;
+            var preview = new RenderTexture(900, 506, 24);
+            var fullHd = new RenderTexture(1920, 1080, 24);
+            try
+            {
+                camera.targetTexture = preview;
+                yield return new WaitForEndOfFrame();
+                var frame = new TrainingFrame(camera);
+                Assert.That(frame.Width, Is.GreaterThanOrEqualTo(479.99f));
+                Assert.That(frame.Height, Is.GreaterThanOrEqualTo(269.99f));
+
+                camera.targetTexture = fullHd;
+                yield return new WaitForEndOfFrame();
+                float pixelsPerUnit = camera.pixelHeight / (2 * camera.orthographicSize);
+                Assert.That(pixelsPerUnit, Is.EqualTo(64).Within(.001f));
+                Assert.That(new TrainingFrame(camera).Scale, Is.EqualTo(4).Within(.001f));
+            }
+            finally
+            {
+                camera.targetTexture = original;
+                Object.Destroy(preview);
+                Object.Destroy(fullHd);
+            }
+        }
+
+        [UnityTest]
         public IEnumerator CornersAndCrossingKeepAllFourMarkersAboveTheHud()
         {
             Camera camera = Camera.main;
