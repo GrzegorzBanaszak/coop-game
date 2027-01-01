@@ -1,5 +1,15 @@
 # Stan projektu
 
+## M3.A · Nowicjusz, Nowicjuszka i Slime w walce
+
+Unity 6000.7.1f1 skompilowało skrypty. Edit Mode i Play Mode przeszły łącznie 63/63 testy po korekcie HUD. Konsola wykazała 0 błędów i 0 ostrzeżeń.
+
+Otwórz [Prototype](../Assets/_Game/Scenes/Prototype.unity) i włącz Play. Menu/Options dołącza gracza. P1 i P3 zaczynają jako Nowicjusz, P2 i P4 jako Nowicjuszka. W lobby Y/△ zmienia wygląd na przypisanym padzie. A/× rozpoczyna rundę ze Slime’em. Lewy drążek steruje ruchem, prawy kierunkiem ataku. RT/R2 uruchamia cięcie. Po wygranej A/× rozpoczyna następną rundę.
+
+Arkusze z [rejestru](ASSET_REGISTRY.md) obsługują osiem kierunków. CombatSheet wybiera klatki i kotwice, FighterView obsługuje ruch, cięcie i animacje Slime’a. TrainingCombat udostępnia czas zamachu. LocalParty i Training.inputactions obsługują wybór wyglądu. TrainingHud wyświetla nazwę Slime i oznaczenia graczy. PlayerTests sprawdza wybór wyglądu dwoma padami, śmierć Slime’a i restart.
+
+Próba Play Mode z czterema wirtualnymi padami objęła start rundy i atak obszarowy. Po ocenie obrazu podniesiono znaczniki o 5 px bazowych. Slime korzysta z zachowania strażnika i jednej animacji śmierci od przodu. Unik wykorzystuje bieg. Do oceny przez właściciela pozostają perspektywa Slime’a względem bohaterów, skala mieczy oraz czytelność walki na czterech fizycznych padach.
+
 ## 2026-12-29 — M2.6 · odbiór techniczny
 
 M2CaptureTests i TrainingHud sprawdzają celowanie i wymianę urządzenia Xbox na PlayStation w P2. Edit Mode 18/18, Play Mode 41/41, 128 pomiarów obejmujących 1–4 graczy. Build build_9231aa5a2b6f w Builds/M2/Windows/CoopGame.exe uruchomiono na D3D12 i D3D11. Oba starty zakończyły się kodem 0. D3D12 raportuje dwa zasoby po 4096 B przy zamknięciu. Edytor po regresji zgłaszał 0 błędów i ostrzeżeń. [Raport, logi i checklista](M2_RESULTS.md).

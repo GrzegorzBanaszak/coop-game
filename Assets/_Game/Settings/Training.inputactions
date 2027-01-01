@@ -95,6 +95,13 @@
                     "id": "5009ac94-6764-4294-bc8d-b139a653047a",
                     "expectedControlType": "Button",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "SwitchAppearance",
+                    "type": "Button",
+                    "id": "dc62e725-18ce-4361-956b-0b2637eddda7",
+                    "expectedControlType": "Button",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -188,6 +195,13 @@
                     "path": "<Gamepad>/leftShoulder",
                     "groups": "Gamepad",
                     "action": "CancelTargeting"
+                },
+                {
+                    "name": "",
+                    "id": "eb505649-bc78-461b-bcd9-10b60496dcaf",
+                    "path": "<Gamepad>/buttonNorth",
+                    "groups": "Gamepad",
+                    "action": "SwitchAppearance"
                 }
             ]
         },

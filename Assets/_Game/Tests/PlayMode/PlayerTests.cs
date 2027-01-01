@@ -65,6 +65,40 @@ namespace Coop.Tests
     public class PlayerTests : PartyFixture
     {
         [UnityTest]
+        public IEnumerator AppearanceIsLocalToEachPadAndSlimePlaysDeath()
+        {
+            var first = Join();
+            Join();
+            yield return null;
+            yield return new WaitForEndOfFrame();
+            var one = party.Players[0].transform.Find("Body").GetComponent<SpriteRenderer>();
+            var two = party.Players[1].transform.Find("Body").GetComponent<SpriteRenderer>();
+            Assert.AreEqual("Novice", one.sprite.texture.name);
+            Assert.AreEqual("NoviceF", two.sprite.texture.name);
+            Assert.IsFalse(party.Players[0].transform.Find("Sword").GetComponent<SpriteRenderer>().enabled);
+
+            PressAndRelease(first.buttonNorth);
+            yield return null;
+            yield return new WaitForEndOfFrame();
+            Assert.AreEqual("NoviceF", one.sprite.texture.name);
+            Assert.AreEqual("NoviceF", two.sprite.texture.name);
+
+            var game = party.GetComponent<GameSession>();
+            game.Ready();
+            yield return null;
+            yield return new WaitForEndOfFrame();
+            var slime = game.Combat.Guard.GetComponentInChildren<SpriteRenderer>();
+            Assert.AreEqual("Slime", slime.sprite.texture.name);
+            game.Combat.GuardHealth.TakeDamage(game.Combat.GuardHealth.Current);
+            yield return new WaitForSeconds(.8f);
+            Assert.AreEqual("Slime_32_8", slime.sprite.name);
+            game.Ready();
+            yield return null;
+            yield return new WaitForEndOfFrame();
+            Assert.IsFalse(slime.sprite.name.StartsWith("Slime_32_"));
+        }
+
+        [UnityTest]
         public IEnumerator SimultaneousJoinsAndCrossingDoNotSwapInputs()
         {
             var first = Join();

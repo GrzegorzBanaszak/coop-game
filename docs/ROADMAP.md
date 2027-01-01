@@ -1,5 +1,7 @@
 # Etapy realizacji
 
+M3.A. Próba walki w [Prototype](../Assets/_Game/Scenes/Prototype.unity) obejmuje Nowicjusza i Nowicjuszkę z mieczami oraz Slime’a. Do oceny w grze pozostają skala, perspektywa i czytelność animacji przy czterech osobach.
+
 **M2.6** · Kompilacja, 59/59 testów i build Windows PASS. **Próba czterech osób** pozostaje otwarta. [Raport odbioru](M2_RESULTS.md) zawiera wersję, parametry i checklistę.
 
 Wyniki kolejnych prób i ograniczenia zapisujemy w [dzienniku prac](PROGRESS.md). Kryteria akceptacji określa sekcja 8 [AGENTS.md](../AGENTS.md).

@@ -1,0 +1,1836 @@
+fileFormatVersion: 2
+guid: 49bac982f856f6e48891c5e46524fc84
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -645259370464235775
+    second: NoviceF_0
+  - first:
+      213: -6973806312355938876
+    second: NoviceF_1
+  - first:
+      213: 2149480434906004511
+    second: NoviceF_2
+  - first:
+      213: -2626824159486014490
+    second: NoviceF_3
+  - first:
+      213: -498895820789511832
+    second: NoviceF_4
+  - first:
+      213: -8066479141060386332
+    second: NoviceF_5
+  - first:
+      213: 7818124431809203918
+    second: NoviceF_6
+  - first:
+      213: 1404786095479166790
+    second: NoviceF_7
+  - first:
+      213: 6562839729454455169
+    second: NoviceF_8
+  - first:
+      213: 3633036470008753524
+    second: NoviceF_9
+  - first:
+      213: -3758844892679932802
+    second: NoviceF_10
+  - first:
+      213: 9195331415985915934
+    second: NoviceF_11
+  - first:
+      213: -9012012512162426962
+    second: NoviceF_12
+  - first:
+      213: 3670538640112589986
+    second: NoviceF_13
+  - first:
+      213: -5637174420032001746
+    second: NoviceF_14
+  - first:
+      213: -2687721139930534728
+    second: NoviceF_15
+  - first:
+      213: 6022620671627991877
+    second: NoviceF_16
+  - first:
+      213: -9005835919512037508
+    second: NoviceF_17
+  - first:
+      213: -2950385811165017690
+    second: NoviceF_18
+  - first:
+      213: -1342831541112694239
+    second: NoviceF_19
+  - first:
+      213: -1301506625879458760
+    second: NoviceF_20
+  - first:
+      213: 8358526763025855641
+    second: NoviceF_21
+  - first:
+      213: 588366257123874898
+    second: NoviceF_22
+  - first:
+      213: 7288566656071793334
+    second: NoviceF_23
+  - first:
+      213: -4820460335913802279
+    second: NoviceF_24
+  - first:
+      213: 7242865696317778395
+    second: NoviceF_25
+  - first:
+      213: 1850854505868306657
+    second: NoviceF_26
+  - first:
+      213: -5038499636048298904
+    second: NoviceF_27
+  - first:
+      213: 7343158599846301263
+    second: NoviceF_28
+  - first:
+      213: 7324100410621090243
+    second: NoviceF_29
+  - first:
+      213: 3421148385424623414
+    second: NoviceF_30
+  - first:
+      213: 7166343679541781921
+    second: NoviceF_31
+  - first:
+      213: -8574859754723987080
+    second: NoviceF_32
+  - first:
+      213: -8769642303862323568
+    second: NoviceF_33
+  - first:
+      213: -6024748874618127192
+    second: NoviceF_34
+  - first:
+      213: -4334127527571652752
+    second: NoviceF_35
+  - first:
+      213: 8610144300708105825
+    second: NoviceF_36
+  - first:
+      213: 9020496517892800706
+    second: NoviceF_37
+  - first:
+      213: 6981367479707498856
+    second: NoviceF_38
+  - first:
+      213: -5985031823394118218
+    second: NoviceF_39
+  - first:
+      213: -3226578592024370157
+    second: NoviceF_40
+  - first:
+      213: 5555052539397980909
+    second: NoviceF_41
+  - first:
+      213: 4619363434743267696
+    second: NoviceF_42
+  - first:
+      213: -6016189869506849957
+    second: NoviceF_43
+  - first:
+      213: -1100989290173675029
+    second: NoviceF_44
+  - first:
+      213: -3006231196076273119
+    second: NoviceF_45
+  - first:
+      213: -1457188577925646622
+    second: NoviceF_46
+  - first:
+      213: -654066008675679605
+    second: NoviceF_47
+  - first:
+      213: 7978799899209046982
+    second: NoviceF_48
+  - first:
+      213: -5132139371610752220
+    second: NoviceF_49
+  - first:
+      213: 3372255947156770129
+    second: NoviceF_50
+  - first:
+      213: -2466883407314703123
+    second: NoviceF_51
+  - first:
+      213: -6958296349946532296
+    second: NoviceF_52
+  - first:
+      213: -7467242900308639579
+    second: NoviceF_53
+  - first:
+      213: -5974105871030475068
+    second: NoviceF_54
+  - first:
+      213: 325890157788154918
+    second: NoviceF_55
+  - first:
+      213: 6909825163458076757
+    second: NoviceF_56
+  - first:
+      213: -2837960476686858965
+    second: NoviceF_57
+  - first:
+      213: 50665237973665134
+    second: NoviceF_58
+  - first:
+      213: -8260706688382213486
+    second: NoviceF_59
+  - first:
+      213: -7900434312641384918
+    second: NoviceF_60
+  - first:
+      213: -6401276291684022393
+    second: NoviceF_61
+  - first:
+      213: 1470319013586031635
+    second: NoviceF_62
+  - first:
+      213: -2178356071928071821
+    second: NoviceF_63
+  - first:
+      213: 7973033514818436797
+    second: NoviceF_64
+  - first:
+      213: -8454133608210395462
+    second: NoviceF_65
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: NoviceF_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1439
+        width: 721
+        height: 722
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10fac7375049b07f0800000000000000
+      internalID: -645259370464235775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_1
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 1355
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cdb5a39b10183f90800000000000000
+      internalID: -6973806312355938876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_2
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 1355
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1c793e211d74dd10800000000000000
+      internalID: 2149480434906004511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_3
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 1355
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6eb0c6e2855ab8bd0800000000000000
+      internalID: -2626824159486014490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_4
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 1355
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8690aede4e09319f0800000000000000
+      internalID: -498895820789511832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_5
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 1355
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e16ff095fb1e0090800000000000000
+      internalID: -8066479141060386332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_6
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 1355
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ece4acf9fbe8f7c60800000000000000
+      internalID: 7818124431809203918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_7
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 1355
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 647917ec28dce7310800000000000000
+      internalID: 1404786095479166790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_8
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 1355
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18914f766f3e31b50800000000000000
+      internalID: 6562839729454455169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_9
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 1265
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47d29eabb632b6230800000000000000
+      internalID: 3633036470008753524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_10
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 1265
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e74750e3c76e5dbc0800000000000000
+      internalID: -3758844892679932802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_11
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 1265
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1884d134316c9f70800000000000000
+      internalID: 9195331415985915934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_12
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 1265
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eafce2d2e56eee280800000000000000
+      internalID: -9012012512162426962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_13
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 1265
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ac9142227f50f230800000000000000
+      internalID: 3670538640112589986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_14
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 1265
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e29e2156bbbb4c1b0800000000000000
+      internalID: -5637174420032001746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_15
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 1265
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bce1270ddb43bad0800000000000000
+      internalID: -2687721139930534728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_16
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 1265
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54b9f457795a49350800000000000000
+      internalID: 6022620671627991877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_17
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 1175
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c77180832f7d40380800000000000000
+      internalID: -9005835919512037508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_18
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 1175
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a9082f8cbf1e07d0800000000000000
+      internalID: -2950385811165017690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_19
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 1175
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12a99c6f3dd4d5de0800000000000000
+      internalID: -1342831541112694239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_20
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 1175
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83c33a39e9e10fde0800000000000000
+      internalID: -1301506625879458760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_21
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 1175
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99470cb3ec37ff370800000000000000
+      internalID: 8358526763025855641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_22
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 1175
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 258d1b95efb4a2800800000000000000
+      internalID: 588366257123874898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_23
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 1175
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ba7ae8d1c0362560800000000000000
+      internalID: 7288566656071793334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_24
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 1175
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d56ff74dd84a1db0800000000000000
+      internalID: -4820460335913802279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_25
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 1085
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd922e8f9f3d38460800000000000000
+      internalID: 7242865696317778395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_26
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 1085
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e82639ed5e8fa910800000000000000
+      internalID: 1850854505868306657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_27
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 1085
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86cf760b647a31ab0800000000000000
+      internalID: -5038499636048298904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_28
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 1085
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4e813147d328e560800000000000000
+      internalID: 7343158599846301263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_29
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 1085
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c9dc5ac48e64a560800000000000000
+      internalID: 7324100410621090243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_30
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 1085
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 637c22d945c5a7f20800000000000000
+      internalID: 3421148385424623414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_31
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 1085
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a5247d8b97f37360800000000000000
+      internalID: 7166343679541781921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_32
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 1085
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87132e01c7afff880800000000000000
+      internalID: -8574859754723987080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_33
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 995
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0964c07c9c8fb4680800000000000000
+      internalID: -8769642303862323568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_34
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 995
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8acb37ba1dac36ca0800000000000000
+      internalID: -6024748874618127192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_35
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 995
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07f79d31af51ad3c0800000000000000
+      internalID: -4334127527571652752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_36
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 995
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16e8f8c7f906d7770800000000000000
+      internalID: 8610144300708105825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_37
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 995
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c006a65acd3f2d70800000000000000
+      internalID: 9020496517892800706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_38
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 995
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 869fd62ebbcc2e060800000000000000
+      internalID: 6981367479707498856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_39
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 995
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b56f254445e0fca0800000000000000
+      internalID: -5985031823394118218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_40
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 995
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 314e18e9dd3e833d0800000000000000
+      internalID: -3226578592024370157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_41
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 905
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de2c2774ad2871d40800000000000000
+      internalID: 5555052539397980909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_42
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 905
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0710d48c1964b1040800000000000000
+      internalID: 4619363434743267696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_43
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 905
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b539db65033328ca0800000000000000
+      internalID: -6016189869506849957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_44
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 905
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be940b9e21088b0f0800000000000000
+      internalID: -1100989290173675029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_45
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 905
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1221d25a7a8b746d0800000000000000
+      internalID: -3006231196076273119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_46
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 905
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e63cf975b607cbe0800000000000000
+      internalID: -1457188577925646622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_47
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 905
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b828a353e6a4ce6f0800000000000000
+      internalID: -654066008675679605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_48
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 905
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cb174e1c346abe60800000000000000
+      internalID: 7978799899209046982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_49
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 815
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42b3859ce6af6c8b0800000000000000
+      internalID: -5132139371610752220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_50
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 815
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15d4afdbae8acce20800000000000000
+      internalID: 3372255947156770129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_51
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 815
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deca3b47c9ed3cdd0800000000000000
+      internalID: -2466883407314703123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_52
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 815
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83e2a8b165a2f6f90800000000000000
+      internalID: -6958296349946532296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_53
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 815
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a0cb8335260f5890800000000000000
+      internalID: -7467242900308639579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_54
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 815
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c627aacc56b71da0800000000000000
+      internalID: -5974105871030475068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_55
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 815
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62c42c23f5bc58400800000000000000
+      internalID: 325890157788154918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_56
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 815
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55069f75061a4ef50800000000000000
+      internalID: 6909825163458076757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_57
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 725
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b254b7c8bf98d98d0800000000000000
+      internalID: -2837960476686858965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_58
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 725
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6581e7f3cff3b000800000000000000
+      internalID: 50665237973665134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_59
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 725
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 292e845b8031c5d80800000000000000
+      internalID: -8260706688382213486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_60
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 725
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2ee3b7d9d40c5290800000000000000
+      internalID: -7900434312641384918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_61
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 725
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7874b0dc0291a27a0800000000000000
+      internalID: -6401276291684022393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_62
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 725
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3145c4f4a5f976410800000000000000
+      internalID: 1470319013586031635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_63
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 725
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 379796aa1bce4c1e0800000000000000
+      internalID: -2178356071928071821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_64
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 725
+        width: 80
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbe79012db7e5ae60800000000000000
+      internalID: 7973033514818436797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NoviceF_65
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 721
+        height: 721
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abe8de67642ecaa80800000000000000
+      internalID: -8454133608210395462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      NoviceF_0: -645259370464235775
+      NoviceF_1: -6973806312355938876
+      NoviceF_10: -3758844892679932802
+      NoviceF_11: 9195331415985915934
+      NoviceF_12: -9012012512162426962
+      NoviceF_13: 3670538640112589986
+      NoviceF_14: -5637174420032001746
+      NoviceF_15: -2687721139930534728
+      NoviceF_16: 6022620671627991877
+      NoviceF_17: -9005835919512037508
+      NoviceF_18: -2950385811165017690
+      NoviceF_19: -1342831541112694239
+      NoviceF_2: 2149480434906004511
+      NoviceF_20: -1301506625879458760
+      NoviceF_21: 8358526763025855641
+      NoviceF_22: 588366257123874898
+      NoviceF_23: 7288566656071793334
+      NoviceF_24: -4820460335913802279
+      NoviceF_25: 7242865696317778395
+      NoviceF_26: 1850854505868306657
+      NoviceF_27: -5038499636048298904
+      NoviceF_28: 7343158599846301263
+      NoviceF_29: 7324100410621090243
+      NoviceF_3: -2626824159486014490
+      NoviceF_30: 3421148385424623414
+      NoviceF_31: 7166343679541781921
+      NoviceF_32: -8574859754723987080
+      NoviceF_33: -8769642303862323568
+      NoviceF_34: -6024748874618127192
+      NoviceF_35: -4334127527571652752
+      NoviceF_36: 8610144300708105825
+      NoviceF_37: 9020496517892800706
+      NoviceF_38: 6981367479707498856
+      NoviceF_39: -5985031823394118218
+      NoviceF_4: -498895820789511832
+      NoviceF_40: -3226578592024370157
+      NoviceF_41: 5555052539397980909
+      NoviceF_42: 4619363434743267696
+      NoviceF_43: -6016189869506849957
+      NoviceF_44: -1100989290173675029
+      NoviceF_45: -3006231196076273119
+      NoviceF_46: -1457188577925646622
+      NoviceF_47: -654066008675679605
+      NoviceF_48: 7978799899209046982
+      NoviceF_49: -5132139371610752220
+      NoviceF_5: -8066479141060386332
+      NoviceF_50: 3372255947156770129
+      NoviceF_51: -2466883407314703123
+      NoviceF_52: -6958296349946532296
+      NoviceF_53: -7467242900308639579
+      NoviceF_54: -5974105871030475068
+      NoviceF_55: 325890157788154918
+      NoviceF_56: 6909825163458076757
+      NoviceF_57: -2837960476686858965
+      NoviceF_58: 50665237973665134
+      NoviceF_59: -8260706688382213486
+      NoviceF_6: 7818124431809203918
+      NoviceF_60: -7900434312641384918
+      NoviceF_61: -6401276291684022393
+      NoviceF_62: 1470319013586031635
+      NoviceF_63: -2178356071928071821
+      NoviceF_64: 7973033514818436797
+      NoviceF_65: -8454133608210395462
+      NoviceF_7: 1404786095479166790
+      NoviceF_8: 6562839729454455169
+      NoviceF_9: 3633036470008753524
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

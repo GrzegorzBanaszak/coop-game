@@ -1,5 +1,17 @@
 # Rejestr zasobów
 
+## M3.A · PixelLab w walce testowej
+
+Istniejące zasoby z konta właściciela, pobrane przez PixelLab Workbench. Zakres obejmuje test w scenie Prototype. Koszt pobrania 0. Akceptacja wizualna i weryfikacja licencji przed wydaniem pozostają otwarte.
+
+| Arkusz w Assets/_Game/Art/CombatTest/Resources/CombatTest | ID stanu PixelLab | Komórka | Zawartość |
+|---|---|---|---|
+| Novice.png | b143ae4b-9cea-45ca-bec4-c6bfdd685d73 | 84 × 84 | Nowicjusz z mieczem, postój, chód, bieg, atak |
+| NoviceF.png | 5dfbf790-9671-4888-81d7-c7cceff9071f | 88 × 88 | Nowicjuszka z mieczem, postój, chód, bieg, atak |
+| Slime.png | e72692f1-f076-4703-a17f-2926e7c6e37e | 64 × 64 | Postój, ruch, trafienie, atak, śmierć od przodu |
+
+Każda grupa zajmuje osiem wierszy od S przez SE do SW. Postój zajmuje pierwszą kolumnę, cykle po dziewięć klatek. Śmierć zajmuje ostatni wiersz Slime’a. Zachowano piksele i przezroczystość eksportu. Większe komórki mieszczą broń. CombatSheet wyświetla 32 piksele źródłowe na jednostkę świata, czyli 16 pikseli ekranu bazowego. Import Point, bez mipmap i kompresji.
+
 ## Odniesienie stylistyczne
 
 Moonlighter służy do oceny perspektywy, skali i czytelności pikseli. Wszystkie postacie, potwory, lokacje i elementy UI projektujemy samodzielnie.

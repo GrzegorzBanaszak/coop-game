@@ -52,13 +52,13 @@ namespace Coop
             frame = new TrainingFrame(view);
             var players = session.Party.Players;
             Vector2 guard = frame.Project(session.Combat.Guard.position);
-            Rect guardBounds = new Rect(guard.x - 9, guard.y - 20, 18, 21);
+            Rect guardBounds = new Rect(guard.x - 15, guard.y - 22, 30, 25);
             for (int i = 0; i < players.Count; i++)
             {
                 var player = players[i];
                 Vector2 feet = frame.Project(player.transform.position);
-                float height = Mathf.Clamp(feet.y - 23, 7, 11);
-                Rect badge = new Rect(feet.x - 8, Mathf.Max(1, feet.y - 35), 16, height);
+                float height = Mathf.Clamp(feet.y - 28, 7, 11);
+                Rect badge = new Rect(feet.x - 8, Mathf.Max(1, feet.y - 40), 16, height);
                 bool showGuard = session.Combat.Guard.gameObject.activeSelf;
                 if (showGuard && badge.Overlaps(guardBounds))
                     badge.y = Mathf.Max(1, guardBounds.yMin - badge.height - 2);
@@ -212,7 +212,7 @@ namespace Coop
                     if (count == 0)
                         Text(line, "Próba gildii     Menu/Options Dołącz padem", Gold);
                     else
-                        Text(line, (count < 4 ? "Menu/Options Dołącz     " : "") + "Lewy analog  Ruch     A/× Start    B/O Wyjdź", Gold);
+                        Text(line, (count < 4 ? "Menu/Options Dołącz    " : "") + "Y/△ Wygląd    A/× Start    B/O Wyjdź", Gold);
                     break;
                 case RoundPhase.Fighting:
                     bool preview = false;
@@ -221,7 +221,7 @@ namespace Coop
                     string hint = preview ? "RT/R2 OK    LB/L1 Anuluj    A/× Unik" : "RT/R2 Atak   A/× Unik   LT/L2 Osłona";
                     SmallText(new Rect(0, line.y, frame.Width / 2, line.height), hint, Color.white, 9);
                     var health = session.Combat.GuardHealth;
-                    Text(new Rect(frame.Width / 2, line.y, 100, line.height), $"Strażnik  {health.Current}/{health.Maximum}", Gold);
+                    Text(new Rect(frame.Width / 2, line.y, 100, line.height), $"Slime  {health.Current}/{health.Maximum}", Gold);
                     float width = frame.Width / 2 - 110;
                     Box(new Rect(frame.Width / 2 + 100, line.y + 4, width, 5), Panel);
                     Box(new Rect(frame.Width / 2 + 100, line.y + 4, width * health.Current / health.Maximum, 5), Gold);

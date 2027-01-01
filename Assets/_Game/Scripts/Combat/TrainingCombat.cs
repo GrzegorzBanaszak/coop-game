@@ -54,6 +54,15 @@ namespace Coop
         public float Radius => guardAttack.Radius;
         public float WarningProgress => guardAttack.WarningProgress;
         public event Action<Novice> Swung;
+        public float SwingDuration => windup + activeDuration;
+        public float SwingProgress(float remaining)
+        {
+            // The sixth frame shows the blade crossing the target.
+            const float contact = 5f / 9;
+            return remaining > activeDuration
+                ? contact * Mathf.Clamp01((SwingDuration - remaining) / windup)
+                : Mathf.Lerp(contact, 1, 1 - remaining / activeDuration);
+        }
 
         public void Begin(IReadOnlyList<Novice> players)
         {

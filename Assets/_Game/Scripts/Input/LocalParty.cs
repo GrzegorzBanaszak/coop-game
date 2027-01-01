@@ -75,6 +75,8 @@ namespace Coop
             foreach (var player in players)
             {
                 var actions = player.Input.currentActionMap;
+                if (session.CanJoin && actions["SwitchAppearance"].WasPerformedThisFrame())
+                    player.GetComponent<FighterView>().SwitchAppearance();
                 if (actions["Leave"].WasPerformedThisFrame() && (session.Paused || session.Phase != RoundPhase.Fighting))
                 {
                     session.Leave();
